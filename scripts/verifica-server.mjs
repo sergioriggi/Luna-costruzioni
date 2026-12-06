@@ -10,6 +10,11 @@
  */
 import { creaApplicazione } from '../server/avvio.js'
 import { CONFIGURAZIONE } from '../server/configurazione.js'
+import fs from 'node:fs'
+
+// Anteprima o produzione lo dice la build, non l'ambiente di chi collauda:
+// `llms.txt` esiste solo nelle build di produzione (vedi genera-llms.mjs).
+const ANTEPRIMA = !fs.existsSync(new URL('../dist/llms.txt', import.meta.url))
 
 const errori = []
 let eseguite = 0
@@ -45,7 +50,16 @@ for (const percorso of ['/galleria', '/galleria/', '/quanto-costa', '/piscine-ro
 }
 
 // ── risorse per gli agenti ───────────────────────────────────────────────
-for (const percorso of ['/', '/quanto-costa', '/galleria/']) {
+// In anteprima (build senza VITE_SITE_URL, come quella della CI) Markdown e
+// Server Card non vengono emessi di proposito: lì si controlla che manchino
+// davvero, e che chi chiede Markdown riceva comunque la pagina HTML.
+if (ANTEPRIMA) {
+    const r = await chiedi('/', { headers: { accept: 'text/markdown' } })
+    verifica('anteprima: / con Accept: text/markdown resta HTML', (r.headers.get('content-type') ?? '').includes('text/html'))
+    const carta = await chiedi('/.well-known/mcp/server-card.json')
+    verifica('anteprima: nessuna MCP Server Card', carta.status === 404, `ricevuto ${carta.status}`)
+}
+for (const percorso of ANTEPRIMA ? [] : ['/', '/quanto-costa', '/galleria/']) {
     const r = await chiedi(percorso, { headers: { accept: 'text/markdown' } })
     verifica(`${percorso} con Accept: text/markdown risponde 200`, r.status === 200, `ricevuto ${r.status}`)
     verifica(`${percorso} con Accept: text/markdown è Markdown`, (r.headers.get('content-type') ?? '').includes('text/markdown'),
@@ -57,9 +71,9 @@ for (const percorso of ['/', '/quanto-costa', '/galleria/']) {
     const r = await chiedi('/')
     verifica('/ dichiara le risorse con Link', /rel="describedby"/.test(r.headers.get('link') ?? ''), r.headers.get('link') ?? 'nessun Link')
     verifica('/ varia secondo Accept', /accept/i.test(r.headers.get('vary') ?? ''), r.headers.get('vary') ?? 'nessun Vary')
-    const carta = await chiedi('/.well-known/mcp/server-card.json')
-    verifica('MCP Server Card risponde 200', carta.status === 200, `ricevuto ${carta.status}`)
-    if (carta.status === 200) {
+    const carta = ANTEPRIMA ? null : await chiedi('/.well-known/mcp/server-card.json')
+    if (carta) verifica('MCP Server Card risponde 200', carta.status === 200, `ricevuto ${carta.status}`)
+    if (carta?.status === 200) {
         const json = await carta.json()
         verifica('MCP Server Card ha nome e strumenti', Boolean(json.serverInfo?.name) && json.tools?.length > 0)
     }
