@@ -121,8 +121,11 @@ ErrorDocument 404 /404.html
     # Risorse per gli agenti (RFC 8288): la scheda dell'azienda e la MCP
     # Server Card. La versione Markdown di ogni pagina è dichiarata nel suo
     # <head> con <link rel="alternate" type="text/markdown">.
+    # Senza virgolette interne, di proposito: il server di Hostinger le
+    # passava con la barra rovesciata (`rel=\"describedby\"`), cioè un
+    # header malformato. `rel` con un solo valore non le richiede (RFC 8288).
     <FilesMatch "\.html$">
-        Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+        Header set Link "</llms.txt>; rel=describedby, </.well-known/mcp/server-card.json>; rel=service-desc"
     </FilesMatch>
     Header set X-Content-Type-Options "nosniff"
     Header set Referrer-Policy "strict-origin-when-cross-origin"

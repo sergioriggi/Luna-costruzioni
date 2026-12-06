@@ -69,7 +69,7 @@ for (const percorso of ANTEPRIMA ? [] : ['/', '/quanto-costa', '/galleria/']) {
 }
 {
     const r = await chiedi('/')
-    verifica('/ dichiara le risorse con Link', /rel="describedby"/.test(r.headers.get('link') ?? ''), r.headers.get('link') ?? 'nessun Link')
+    verifica('/ dichiara le risorse con Link', /rel="?describedby/.test(r.headers.get('link') ?? '') && !(r.headers.get('link') ?? '').includes('\\'), r.headers.get('link') ?? 'nessun Link')
     verifica('/ varia secondo Accept', /accept/i.test(r.headers.get('vary') ?? ''), r.headers.get('vary') ?? 'nessun Vary')
     const carta = ANTEPRIMA ? null : await chiedi('/.well-known/mcp/server-card.json')
     if (carta) verifica('MCP Server Card risponde 200', carta.status === 200, `ricevuto ${carta.status}`)
