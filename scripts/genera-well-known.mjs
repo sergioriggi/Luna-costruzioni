@@ -17,6 +17,7 @@ import fs from 'fs/promises'
 import path from 'path'
 import { AZIENDA, ANTEPRIMA, SITE_URL } from '../src/data/site.js'
 import { STRUMENTO_SCHEDA, STRUMENTO_SOPRALLUOGO } from '../src/lib/webmcp.js'
+import { SINTESI } from '../src/data/agenti.js'
 
 const DIST = path.resolve('./dist')
 
@@ -33,12 +34,13 @@ const scheda = {
     protocolVersion: '2025-06-18',
     serverInfo: {
         name: 'it.lunacostruzioni/sito',
-        title: `${AZIENDA.nomeBreve} — ${AZIENDA.ruolo} per la ${AZIENDA.zona}`,
+        title: `${AZIENDA.nomeBreve} — ${AZIENDA.ruolo}`,
         version: pacchetto.version === '0.0.0' ? '1.0.0' : pacchetto.version,
     },
     description:
-        `Strumenti WebMCP del sito di ${AZIENDA.nome}: la scheda dell'azienda (sola lettura) e il modulo ` +
-        'per chiedere un sopralluogo, che l’assistente può compilare e la persona invia. Nessun server MCP remoto.',
+        `${SINTESI} ` +
+        'Strumenti WebMCP del sito: la scheda dell’azienda (sola lettura) e il modulo per chiedere un sopralluogo, ' +
+        'che l’assistente può compilare e la persona invia. Nessun server MCP remoto.',
     websiteUrl: `${SITE_URL}/`,
     documentationUrl: `${SITE_URL}/llms.txt`,
     transport: { type: 'webmcp', endpoint: `${SITE_URL}/` },

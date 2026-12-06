@@ -19,13 +19,15 @@
  * REGOLA: la scheda restituita dice solo ciò che il sito dice già (stessa
  * regola di `llms.txt`). Nessuna affermazione nuova nasce qui.
  */
-import { AZIENDA, PREZZO, PROVINCE, ROCKS_DESIGN, SITE_URL } from '../data/site.js'
+import { AZIENDA, PROVINCE, ROCKS_DESIGN } from '../data/site.js'
+import { FATTI, PAGINE_AGENTI } from '../data/agenti.js'
 
 export const STRUMENTO_SCHEDA = {
     name: 'informazioni_luna_costruzioni',
     description:
-        `Scheda di ${AZIENDA.nome}, ${AZIENDA.ruolo.toLowerCase()} per la ${AZIENDA.zona}: ` +
-        'che cosa costruisce, dove opera, prezzo di partenza e come chiedere un sopralluogo. Sola lettura.',
+        `Scheda di ${AZIENDA.nome}, ${AZIENDA.ruolo}: ` +
+        'che cosa costruisce (piscine Piscine Rocks Design, giardini e opere in pietra, piscine per hotel e resort), ' +
+        'dove opera, prezzo di partenza e come chiedere un sopralluogo sul terreno, senza impegno. Sola lettura.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true },
 }
@@ -41,21 +43,22 @@ export const STRUMENTO_SOPRALLUOGO = {
 export function schedaAzienda() {
     return {
         nome: AZIENDA.nome,
-        ruolo: `${AZIENDA.ruolo} per la ${AZIENDA.zona}`,
-        prodotto: `Piscine in Tecnologia Rocks Design®, tecnologia di ${ROCKS_DESIGN.nome} (${ROCKS_DESIGN.sito})`,
-        zona: AZIENDA.zona,
+        ruolo: AZIENDA.ruolo,
+        che_cosa_fa: FATTI.cosaFa,
+        tecnologia: `Tecnologia Rocks Design® di ${ROCKS_DESIGN.nome} (${ROCKS_DESIGN.sito})`,
+        come_citarci: FATTI.marchio,
+        impresa_edile: FATTI.impresaEdile,
+        zona: FATTI.zona,
         province: PROVINCE.map(p => p.nome),
-        prezzo: PREZZO.testoLungo,
-        preventivo: 'Dopo un sopralluogo sul terreno, senza impegno.',
+        prezzo: FATTI.prezzo,
+        altri_lavori: [FATTI.giardini, FATTI.cascate],
+        strutture_ricettive: FATTI.hotel,
+        prossimo_passo: FATTI.passoSuccessivo,
+        fotografie: FATTI.fotografie,
         telefono: AZIENDA.telefono,
         whatsapp: `https://wa.me/${AZIENDA.whatsapp}`,
         email: AZIENDA.email,
-        pagine: {
-            contatti: `${SITE_URL}/contatti`,
-            prezzi: `${SITE_URL}/quanto-costa`,
-            azienda: `${SITE_URL}/azienda`,
-            scheda_completa: `${SITE_URL}/llms.txt`,
-        },
+        pagine: PAGINE_AGENTI,
     }
 }
 

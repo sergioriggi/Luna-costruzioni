@@ -8,7 +8,15 @@ import { GUIDA, PERCORSO_GUIDA, percorsoArticolo } from '../src/data/guida/index
  */
 const ROTTE_GUIDA = GUIDA.length
     ? [
-          { percorso: PERCORSO_GUIDA, priorita: 0.7, frequenza: 'weekly', sorgenti: ['src/pages/Guida.jsx', 'src/data/guida'] },
+          // L'indice cambia a ogni articolo nuovo: prende la data dell'ultimo
+          // pubblicato, senza dover aggiornare scripts/date-pagine.json.
+          {
+              percorso: PERCORSO_GUIDA,
+              priorita: 0.7,
+              frequenza: 'weekly',
+              sorgenti: ['src/pages/Guida.jsx'],
+              pubblicato: GUIDA[0].pubblicato,
+          },
           // Il lead magnet: la lista in PDF in cambio di nome, e-mail e comune.
           { percorso: `${PERCORSO_GUIDA}/lista-sopralluogo`, priorita: 0.6, frequenza: 'monthly', sorgenti: ['src/pages/ListaSopralluogo.jsx', 'src/components/ModuloListaSopralluogo.jsx'] },
           ...GUIDA.map(a => ({

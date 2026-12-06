@@ -26,6 +26,7 @@ import fs from 'fs/promises'
 import path from 'path'
 import { ROTTE } from './rotte.mjs'
 import { AZIENDA, ANTEPRIMA, SITE_URL } from '../src/data/site.js'
+import { SINTESI } from '../src/data/agenti.js'
 
 const DIST = path.resolve('./dist')
 
@@ -44,8 +45,12 @@ const decodifica = testo =>
         return ENTITA[nome.toLowerCase()] ?? intero
     })
 
-const assoluto = href => {
+const assoluto = (href, pagina) => {
     if (/^(https?:|mailto:|tel:)/i.test(href)) return href
+    // Un'ancora interna («#contatti») diventa un collegamento vero alla
+    // sezione della pagina: fuori dal browser `#contatti` da solo non porta
+    // da nessuna parte.
+    if (href.startsWith('#')) return `${pagina}${href}`
     if (href.startsWith('/')) return `${SITE_URL}${href}`
     return href
 }
@@ -68,7 +73,7 @@ function sfoltisci(html) {
     return out
 }
 
-function converti(html) {
+function converti(html, pagina) {
     const pezzi = sfoltisci(html).split(/(<[^>]+>)/)
     let md = ''
     const liste = [] // pila: 'ul' | 'ol' con contatore
@@ -76,6 +81,11 @@ function converti(html) {
     let riga = null // tabella: celle della riga corrente
     let righeTabella = 0
     let cella = null
+    // Vero subito dopo un collegamento, finché non arriva altro testo: due
+    // collegamenti di fila («Chiedi un preventivo», «Guarda le piscine») vanno
+    // su righe separate invece di fondersi in una.
+    let dopoCollegamento = false
+    let titoloInVoce = false
 
     const scrivi = testo => {
         if (cella !== null) cella += testo
@@ -97,6 +107,7 @@ function converti(html) {
         if (!pezzo) continue
         if (pezzo[0] !== '<') {
             const testo = decodifica(pezzo).replace(/\s+/g, ' ')
+            if (/\S/.test(testo)) dopoCollegamento = false
             if (/\S/.test(testo) || !/\s$/.test(cella ?? md)) scrivi(testo)
             continue
         }
@@ -106,9 +117,21 @@ function converti(html) {
         const tag = m[2].toLowerCase()
 
         if (/^h[1-6]$/.test(tag)) {
-            acapo()
-            if (!chiude) scrivi(`${'#'.repeat(Number(tag[1]))} `)
-            else acapo()
+            // Un titolo dentro una voce d'elenco (le schede) resta in grassetto
+            // sulla riga della voce: «- ## Titolo» non è Markdown leggibile.
+            if (!chiude && /(^|\n)\s*(?:-|\d+\.) $/.test(md)) {
+                titoloInVoce = true
+                scrivi('**')
+            } else if (chiude && titoloInVoce) {
+                titoloInVoce = false
+                md = md.replace(/\s+$/, '')
+                scrivi('**')
+                acapo()
+            } else {
+                acapo()
+                if (!chiude) scrivi(`${'#'.repeat(Number(tag[1]))} `)
+                else acapo()
+            }
         } else if (['p', 'section', 'article', 'header', 'aside', 'figure', 'figcaption', 'blockquote', 'dl', 'details', 'summary', 'caption', 'table'].includes(tag)) {
             acapo()
         } else if (tag === 'div' || tag === 'dt' || tag === 'dd') {
@@ -134,19 +157,21 @@ function converti(html) {
             scrivi('*')
         } else if (tag === 'a') {
             if (!chiude) {
+                if (dopoCollegamento && cella === null && !collegamenti.length) acapo(1)
                 collegamenti.push({ href: attributo(pezzo, 'href'), inizio: (cella ?? md).length })
             } else {
                 const link = collegamenti.pop()
-                if (!link?.href || link.href.startsWith('#')) {
+                if (!link?.href || link.href === '#') {
                     scrivi(' ')
                     continue
                 }
                 const sorgente = cella ?? md
                 const testo = sorgente.slice(link.inizio).replace(/\s+/g, ' ').trim()
                 if (!testo) continue
-                const sostituto = `${sorgente.slice(0, link.inizio)}[${testo}](${assoluto(link.href)}) `
+                const sostituto = `${sorgente.slice(0, link.inizio)}[${testo}](${assoluto(link.href, pagina)}) `
                 if (cella !== null) cella = sostituto
                 else md = sostituto
+                dopoCollegamento = true
             }
         } else if (tag === 'table') {
             acapo()
@@ -193,7 +218,7 @@ for (const rotta of daConvertire) {
     if (!main) throw new Error(`Nessun <main> in ${rotta.percorso}: il Markdown non avrebbe contenuto.`)
     const titolo = decodifica(/<title>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? AZIENDA.nome).trim()
     const indirizzo = `${SITE_URL}${rotta.percorso === '/' ? '/' : rotta.percorso}`
-    const corpo = converti(main[1])
+    const corpo = converti(main[1], indirizzo)
     const testo = `---
 title: ${JSON.stringify(titolo)}
 url: ${indirizzo}
@@ -202,7 +227,9 @@ url: ${indirizzo}
 ${corpo}
 
 ---
-${AZIENDA.nome} — ${AZIENDA.ruolo} per la ${AZIENDA.zona}. Telefono e WhatsApp ${AZIENDA.telefono}, ${AZIENDA.email}. Scheda completa: ${SITE_URL}/llms.txt
+${SINTESI}
+
+Telefono e WhatsApp ${AZIENDA.telefono}, ${AZIENDA.email}. Scheda completa: ${SITE_URL}/llms.txt
 `
     await fs.writeFile(path.join(cartella, 'index.md'), testo)
 }

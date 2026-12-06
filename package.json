@@ -14,6 +14,7 @@
     "fonts": "node scripts/scarica-font.mjs",
     "verifica": "node scripts/verifica-conformita.mjs",
     "verifica:guida": "node scripts/verifica-guida.mjs",
+    "date:pagine": "node scripts/date-pagine.mjs --scrivi",
     "media:manifest": "node scripts/prepare-media.mjs --manifest",
     "start": "node app.js",
     "verifica:server": "node scripts/verifica-server.mjs",

@@ -1,51 +1,22 @@
 /** Genera dist/sitemap.xml e dist/robots.txt dalle rotte pubbliche. */
 import fs from 'fs/promises'
 import path from 'path'
-import { execFileSync } from 'child_process'
+import { datePagine } from './date-pagine.mjs'
 import { ROTTE } from './rotte.mjs'
 import { SITE_URL, ANTEPRIMA } from '../src/data/site.js'
 
 const DIST = path.resolve('./dist')
 
 /**
- * `lastmod`: la data dell'ultimo commit che ha toccato i file della rotta.
- *
- * Fino al 6 dicembre 2026 si ometteva, perché la prima versione ci metteva la
- * data della compilazione, uguale per tutte le voci: a ogni pubblicazione il
- * sito dichiarava che *ogni* pagina era cambiata, e i motori imparano presto a
- * non crederci. Ora la data è per rotta e viene da git: i file di ciascuna
- * sono in `sorgenti` (scripts/rotte.mjs), e un ritocco a una pagina sposta la
- * data di quella pagina soltanto.
- *
- * Senza storia git utilizzabile — cartella senza `.git`, o clone con un solo
- * commit, dove ogni file risulterebbe toccato dall'ultimo — non si inventa:
- * gli articoli della guida ripiegano sulla data `pubblicato`, che è vera, e
- * le altre pagine escono senza `lastmod`, come prima. Mai la data di build.
+ * `lastmod`: la data dell'ultimo commit che ha toccato i file della rotta, da
+ * git o dalla sua copia in `scripts/date-pagine.json` quando Hostinger compila
+ * senza storia. Mai la data della compilazione. Vedi scripts/date-pagine.mjs.
  */
 const voci = ROTTE.filter(r => !r.esclusaDaSitemap)
-
-function git(argomenti) {
-    try {
-        return execFileSync('git', argomenti, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
-    } catch {
-        return ''
-    }
-}
-
-const storiaUtilizzabile = Number(git(['rev-list', '--count', 'HEAD'])) > 1
-
-function dataDi(rotta) {
-    if (storiaUtilizzabile && rotta.sorgenti?.length) {
-        const data = git(['log', '-1', '--format=%cs', '--', ...rotta.sorgenti])
-        if (/^\d{4}-\d{2}-\d{2}$/.test(data)) return data
-    }
-    return rotta.pubblicato ?? null
-}
-
-const date = new Map(voci.map(r => [r.percorso, dataDi(r)]))
+const { date, origine } = datePagine(voci)
 const senzaData = voci.filter(r => !date.get(r.percorso)).map(r => r.percorso)
 if (senzaData.length) {
-    console.warn(`— sitemap: ${senzaData.length} URL senza lastmod (storia git ${storiaUtilizzabile ? 'presente' : 'assente o di un solo commit'}).`)
+    console.warn(`— sitemap: ${senzaData.length} URL senza lastmod (date da ${origine}): ${senzaData.join(', ')}`)
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -138,7 +109,10 @@ const robots = ANTEPRIMA
 User-agent: *
 Disallow: /
 `
-    : `User-agent: *
+    : `# Content-Signal: search, ai-input e ai-train tutti «yes», di proposito.
+# Vogliamo che gli assistenti imparino il marchio Piscine Rocks Design e chi lo
+# realizza in Sicilia, e che ci mandino richieste di sopralluogo.
+User-agent: *
 ${SEGNALI}
 Allow: /
 Disallow: /download/
@@ -152,4 +126,4 @@ Sitemap: ${SITE_URL}/sitemap.xml
 await fs.mkdir(DIST, { recursive: true })
 await fs.writeFile(path.join(DIST, 'sitemap.xml'), sitemap)
 await fs.writeFile(path.join(DIST, 'robots.txt'), robots)
-console.log(`✓ sitemap.xml (${voci.length} URL) e robots.txt${ANTEPRIMA ? ' — anteprima: robots chiude tutto' : ''}`)
+console.log(`✓ sitemap.xml (${voci.length} URL, ${voci.length - senzaData.length} con lastmod da ${origine}) e robots.txt${ANTEPRIMA ? ' — anteprima: robots chiude tutto' : ''}`)

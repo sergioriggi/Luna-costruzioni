@@ -16,7 +16,7 @@ export default function GalleriaPagina() {
         <>
             <Seo
                 titolo="Foto di Piscine Rocks Design | Luna Costruzioni, Sicilia"
-                descrizione="Foto del produttore Piscine Rocks Design: massi, spiagge in sabbia, cascate, idromassaggio, luci notturne. Il prodotto che costruiamo per la Sicilia."
+                descrizione="Foto del produttore Piscine Rocks Design: massi, spiagge in sabbia, cascate, idromassaggio, luci notturne. Il prodotto che costruiamo in Sicilia."
                 percorso="/galleria"
                 schema={schemaBriciole(BRICIOLE)}
             />

@@ -49,8 +49,8 @@ export default function Privacy() {
                     <p>
                         {AZIENDA.nome},{' '}
                         {t(
-                            `${AZIENDA.ruolo} per la ${AZIENDA.zona}`,
-                            'authorised Piscine Rocks Design dealer in Sicily',
+                            AZIENDA.ruolo,
+                            AZIENDA.ruoloEn,
                         )}
                         .{' '}
                         {t(

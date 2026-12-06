@@ -27,6 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Storia completa: le date della sitemap vengono dai commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -46,6 +49,11 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      # Hostinger può compilare senza storia git: lì le date della sitemap
+      # vengono da scripts/date-pagine.json, che deve essere aggiornato.
+      - name: Date della sitemap aggiornate
+        run: node scripts/date-pagine.mjs --controlla
 
       - name: Compila
         env:
