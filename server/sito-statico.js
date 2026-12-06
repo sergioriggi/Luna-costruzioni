@@ -21,8 +21,8 @@ import { PROVINCE } from '../src/data/site.js'
 
 /** Risorse per gli agenti (RFC 8288), come l'header `Link` del .htaccess. */
 const LINK_AGENTI = [
-    '</llms.txt>; rel="describedby"; type="text/plain"',
-    '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+    '</llms.txt>; rel=describedby',
+    '</.well-known/mcp/server-card.json>; rel=service-desc',
 ].join(', ')
 
 const ANNO = 31536000
