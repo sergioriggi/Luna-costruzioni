@@ -8,6 +8,9 @@ import { AZIENDA, ROCKS_DESIGN, PROVINCE } from '../data/site'
 import BottoneTelefono from '../components/BottoneTelefono'
 import { useLingua } from '../i18n/lingua'
 
+/** Il ruolo comincia minuscolo (sta dentro le frasi): qui apre una riga. */
+const maiuscola = testo => testo.charAt(0).toUpperCase() + testo.slice(1)
+
 const BRICIOLE = [
     { to: '/', label: 'Home' },
     { to: '/contatti', label: 'Contatti' },
@@ -59,7 +62,7 @@ export default function Contatti() {
                             <div>
                                 <dt className="text-sm text-neutro-500">{t('Azienda', 'Company')}</dt>
                                 <dd className="font-medium text-testo">{AZIENDA.nome}</dd>
-                                <dd className="text-sm text-neutro-400">{t(AZIENDA.ruolo, 'Authorised Piscine Rocks Design dealer')}</dd>
+                                <dd className="text-sm text-neutro-400">{t(maiuscola(AZIENDA.ruolo), maiuscola(AZIENDA.ruoloEn))}</dd>
                             </div>
                             <div>
                                 <dt className="text-sm text-neutro-500">{t('Referente', 'Your contact')}</dt>

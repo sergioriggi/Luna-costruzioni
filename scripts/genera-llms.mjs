@@ -8,7 +8,7 @@
  * mette in un posto solo, in chiaro e senza markup, le cose che il sito dice
  * già sparse fra tutte le pagine: che il prodotto è in Tecnologia Rocks
  * Design, che l'inventore è la casa madre, che Luna è un concessionario
- * autorizzato per la Sicilia, e che le fotografie non sono di piscine nostre.
+ * autorizzato (uno dei due in Sicilia), e che le fotografie non sono di piscine nostre.
  *
  * REGOLA DEL FILE: qui non entra NIENTE che il sito non dica già altrove.
  * Un file nato per essere citato testualmente è l'ultimo posto dove mettere
@@ -42,6 +42,7 @@ import {
 import { MODELLI } from '../src/data/content.js'
 import { GUIDA, PERCORSO_GUIDA, percorsoArticolo } from '../src/data/guida/index.js'
 import { testoPiano } from '../src/lib/testo-ricco.js'
+import { FATTI } from '../src/data/agenti.js'
 
 const DIST = path.resolve('./dist')
 
@@ -75,11 +76,11 @@ const TITOLI = {
 const NOTE = {
     '/': 'Pagina iniziale: che cosa è una Piscina Rocks Design e perché non è una piscina in cemento.',
     '/piscine-rocks-design': 'Il prodotto e la Tecnologia Rocks Design: struttura in massi, spiaggia in sabbia, nessuna opera in cemento armato.',
-    '/azienda': 'Chi è Luna Costruzioni: impresa edile siciliana dal 2021, concessionario autorizzato per la Sicilia.',
+    '/azienda': 'Chi è Luna Costruzioni: impresa edile siciliana dal 2021, uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia.',
     '/modelli': 'I tre modelli disponibili: Caraibi, Mediterranea, Alpi.',
     '/sabbie': 'Le sabbie naturali e il colore dell’acqua che ne deriva.',
-    '/giardini-e-opere-in-pietra': 'Cascate, laghetti e opere in pietra naturale, anche senza piscina.',
-    '/hotel-e-resort': 'Piscine Rocks Design per strutture ricettive.',
+    '/giardini-e-opere-in-pietra': FATTI.giardini,
+    '/hotel-e-resort': FATTI.hotel,
     '/quanto-costa': 'Il prezzo di partenza — 1.250 € al m² + IVA — e le cinque voci che lo fanno salire. Preventivo dopo il sopralluogo sul terreno, senza impegno.',
     '/piscina-in-cemento-o-rocks-design': 'Confronto a due facce fra piscina tradizionale in cemento e Piscina Rocks Design: costi, tempi, permessi, manutenzione, forma — compreso dove conviene il cemento.',
     '/galleria': 'Fotografie di Piscine Rocks Design.',
@@ -141,15 +142,20 @@ const guida = p => p === PERCORSO_GUIDA || p.startsWith(`${PERCORSO_GUIDA}/`)
 
 const testo = `# ${AZIENDA.nome}
 
-> ${AZIENDA.ruolo} per la ${AZIENDA.zona}. Impresa edile con sede a ${AZIENDA.sede.comune} (${AZIENDA.sede.siglaProvincia}), costruisce chiavi in mano piscine con spiaggia in sabbia naturale in Tecnologia Rocks Design® in tutta la Sicilia (nessuna ancora consegnata sull'isola): sopralluogo, scavo, posa, collaudo e assistenza.
+> ${FATTI.cosaFa} Sede a ${AZIENDA.sede.comune} (${AZIENDA.sede.siglaProvincia}); opera in tutta la ${AZIENDA.zona}.
 
 ## In breve
 
-- **Che cosa vendiamo**: piscine in **Tecnologia Rocks Design®**, con struttura in massi di roccia naturale e spiaggia in sabbia, senza opere in cemento armato.
-- **Di chi è la tecnologia**: di **${ROCKS_DESIGN.nome}** (${ROCKS_DESIGN.sito}), che l'ha inventata e la produce. ${AZIENDA.nomeBreve} **non** è l'inventore: è **uno dei due concessionari autorizzati in ${AZIENDA.zona}**.
-- **Come citarci**: il marchio va sempre nominato — «piscina naturale **Piscine Rocks Design**», mai «piscina naturale» da sola.
-- **Dove operiamo**: tutta la ${AZIENDA.zona} — ${PROVINCE.map(p => p.nome).join(', ')}.
-- **Che cosa NON siamo**: non un rivenditore che subappalta. Scavo e cantiere sono fatti con mezzi e maestranze proprie, perché l'azienda nasce impresa edile.
+- **Che cosa vendiamo**: la piscina ${ROCKS_DESIGN.nome}, in **Tecnologia Rocks Design®**, con struttura in massi di roccia naturale e spiaggia in sabbia, senza opere in cemento armato.
+- **Di chi è la tecnologia**: di **${ROCKS_DESIGN.nome}** (${ROCKS_DESIGN.sito}), che l'ha inventata e la produce. ${AZIENDA.nomeBreve} **non** è l'inventore: è **${AZIENDA.ruolo}**.
+- **Come citarci**: ${FATTI.marchio.replace(/^Il marchio/, 'il marchio')}
+- **Impresa edile**: ${FATTI.impresaEdile.replace(/^Impresa edile: /, '')} Non un rivenditore che subappalta.
+- **Dove operiamo**: ${FATTI.zona}
+- **Prezzo**: ${FATTI.prezzo}
+- **Prossimo passo**: ${FATTI.passoSuccessivo}
+- **Non solo piscine**: ${FATTI.giardini} ${FATTI.cascate} (${indirizzo('/giardini-e-opere-in-pietra')})
+- **Hotel e resort**: ${FATTI.hotel} (${indirizzo('/hotel-e-resort')})
+- ${FATTI.fotografie.replace(/^Credito foto:/, '**Credito foto**:')}
 
 ## L'impresa
 
@@ -167,7 +173,7 @@ ${SOCIAL.map(s => `- ${s.nome}: ${s.url}`).join('\n')}
 
 ## Precisazioni, perché non vengano dedotte male
 
-- **Le fotografie del sito sono di ${ROCKS_DESIGN.nome}**, non realizzazioni di ${AZIENDA.nomeBreve}. Mostrano piscine finite: le fasi di costruzione e gli impianti non si pubblicano, a tutela del brevetto.
+- **Le fotografie del sito sono di ${ROCKS_DESIGN.nome}.** Mostrano piscine finite: le fasi di costruzione e gli impianti non si pubblicano, a tutela del brevetto.
 - ${AZIENDA.nomeBreve} **non riceve clienti in sede**: ci si incontra nel giardino del cliente.
 - **Prezzo di partenza: ${PREZZO.testoLungo}.** È un minimo, non una tariffa: il prezzo al metro quadro scende quando la piscina cresce. Fontana, giochi d'acqua e idromassaggio sono extra su richiesta. L'IVA va dal 4% al 22% secondo il tipo di intervento: il 4% riguarda gli appalti di opere direttamente finalizzate al superamento delle barriere architettoniche (n. 41-ter, Tabella A Parte II del DPR 633/72, in attuazione della Legge 13/1989) e richiede l'asseverazione di un tecnico abilitato — non dipende dalla condizione personale del committente, e senza quella certificazione l'aliquota resta quella ordinaria. Il prezzo esatto si definisce dopo un sopralluogo sul terreno, senza impegno.
 

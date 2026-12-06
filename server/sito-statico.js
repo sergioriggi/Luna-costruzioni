@@ -19,15 +19,24 @@ import express from 'express'
 import compression from 'compression'
 import { PROVINCE } from '../src/data/site.js'
 
+/** Risorse per gli agenti (RFC 8288), come l'header `Link` del .htaccess. */
+const LINK_AGENTI = [
+    '</llms.txt>; rel="describedby"; type="text/plain"',
+    '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+].join(', ')
+
 const ANNO = 31536000
 const MESE = 2592000
 
 /** Cache come nel .htaccess: per estensione, non per percorso. */
 function intestazioniDiCache(res, file) {
     const estensione = path.extname(file).toLowerCase()
-    if (estensione === '.html') {
+    if (estensione === '.html' || estensione === '.md') {
         // L'HTML va sempre riconvalidato, altrimenti gli aggiornamenti non si vedono
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
+        // Stesso indirizzo, HTML o Markdown secondo `Accept`.
+        res.append('Vary', 'Accept')
+        if (estensione === '.html') res.setHeader('Link', LINK_AGENTI)
     } else if (['.js', '.mjs', '.css', '.woff2'].includes(estensione)) {
         // Gli asset compilati portano l'hash nel nome: non cambiano mai
         res.setHeader('Cache-Control', `public, max-age=${ANNO}, immutable`)
@@ -74,6 +83,9 @@ export function montaSito(app, { cartellaSito, politicaContenuti }) {
     }
 
     const rotte = rotteConIndice(radice)
+    const conMarkdown = new Set(
+        ['/', ...rotte].filter(r => fs.existsSync(path.join(radice, r === '/' ? '' : r, 'index.md'))),
+    )
     const paginaNonTrovata = fs.existsSync(path.join(radice, '404.html'))
         ? fs.readFileSync(path.join(radice, '404.html'))
         : Buffer.from('<!doctype html><title>Pagina non trovata</title><h1>Pagina non trovata</h1>')
@@ -152,13 +164,31 @@ export function montaSito(app, { cartellaSito, politicaContenuti }) {
         } catch {
             return avanti() // percorso malformato: lo gestisce il 404 finale
         }
-        if (percorso === '/' || path.extname(percorso)) return avanti()
+        if (path.extname(percorso)) return avanti()
         const senzaBarra = percorso.endsWith('/') ? percorso.slice(0, -1) : percorso
+        // Markdown per gli agenti: come la regola su `Accept` del .htaccess.
+        if (/text\/markdown/i.test(req.headers.accept || '') && conMarkdown.has(senzaBarra || '/')) {
+            req.url = `${senzaBarra}/index.md${req.url.slice(req.path.length)}`
+            return avanti()
+        }
+        if (percorso === '/') return avanti()
         if (rotte.has(senzaBarra)) {
             req.url = `${senzaBarra}/index.html${req.url.slice(req.path.length)}`
         }
         return avanti()
     })
+
+    // `.well-known/` (MCP Server Card): montata a parte perché lo statico
+    // principale ignora le cartelle che cominciano con il punto.
+    app.use(
+        '/.well-known',
+        express.static(path.join(radice, '.well-known'), {
+            dotfiles: 'ignore',
+            index: false,
+            redirect: false,
+            setHeaders: intestazioniDiCache,
+        }),
+    )
 
     app.use(
         express.static(radice, {

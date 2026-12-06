@@ -290,7 +290,7 @@ riepilogo.push([robotsOk, 'robots.txt', nostro ? 'prodotto dalla build' : 'impos
  * `robots.txt` — file generato, assenza silenziosa, nessun sintomo visibile.
  */
 const llms = await chiedi(`${ORIGINE}/llms.txt`)
-const llmsNostro = /Rocks Design/i.test(llms.corpo) && /Concessionario Autorizzato/i.test(llms.corpo)
+const llmsNostro = /Rocks Design/i.test(llms.corpo) && /concessionari autorizzati/i.test(llms.corpo)
 let llmsOk = true
 if (PRODUZIONE) {
     if (llms.stato !== 200) {

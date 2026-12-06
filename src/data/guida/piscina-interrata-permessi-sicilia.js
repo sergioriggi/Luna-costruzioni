@@ -49,7 +49,7 @@ export default {
         },
         {
             tipo: 'p',
-            it: `Il punto che decide quasi tutto sta nell'[articolo 3 del DPR 380](${DPR_380_ART_3}): un intervento pertinenziale conta come **nuova costruzione** quando le norme tecniche del piano regolatore lo qualificano così, oppure quando realizza un volume superiore al 20% del volume dell'edificio principale. Le nuove costruzioni richiedono il **permesso di costruire**: lo dice l'[articolo 10 del DPR 380](${DPR_380_ART_10}), e per la Sicilia l'articolo 5 della legge regionale 16/2016.`,
+            it: `Il punto che decide quasi tutto sta nell'[articolo 3 del DPR 380](${DPR_380_ART_3}): un intervento pertinenziale conta come **nuova costruzione** quando le norme tecniche del piano regolatore lo qualificano così, oppure quando realizza un volume superiore al 20% del volume dell'edificio principale. Le nuove costruzioni richiedono il **permesso di costruire**: lo dice l'[articolo 10 del DPR 380](${DPR_380_ART_10}), e in Sicilia l'articolo 5 della legge regionale 16/2016.`,
             en: `The point that decides almost everything is in [Article 3 of Decree 380](${DPR_380_ART_3}): an ancillary structure counts as **new construction** when the technical rules of the local plan classify it that way, or when it creates a volume greater than 20% of the volume of the main building. New construction requires a **building permit** (permesso di costruire): that is [Article 10 of Decree 380](${DPR_380_ART_10}), and in Sicily Article 5 of Regional Law 16/2016.`,
         },
         {

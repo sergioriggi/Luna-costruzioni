@@ -43,6 +43,15 @@ export default function Seo({ titolo, descrizione, percorso, immagine, noindex =
               stanno leggendo, ed è peggio di nessun canonical.
             */}
             {INDIRIZZO_DICHIARATO && <link rel="canonical" href={url} />}
+            {/*
+              La stessa pagina in Markdown, generata in build da
+              `scripts/genera-markdown.mjs`: costa a un assistente una frazione
+              dei token dell'HTML. Solo per le pagine indicizzabili, le stesse
+              che ricevono il file.
+            */}
+            {!noindex && (
+                <link rel="alternate" type="text/markdown" href={percorso === '/' ? '/index.md' : `${percorso}/index.md`} />
+            )}
             {(noindex || ANTEPRIMA) && (
                 <meta name="robots" content={ANTEPRIMA ? 'noindex, nofollow' : 'noindex, follow'} />
             )}
@@ -76,9 +85,18 @@ export default function Seo({ titolo, descrizione, percorso, immagine, noindex =
 export function schemaAzienda() {
     return {
         '@context': 'https://schema.org',
-        '@type': 'HomeAndConstructionBusiness',
+        /*
+         * Due tipi, e il primo è ridondante di proposito: `HomeAndConstructionBusiness`
+         * è già un `LocalBusiness` (e quindi un `Organization`) per schema.org,
+         * ma parecchi lettori automatici — assistenti, controlli di «agent
+         * readiness» — cercano il nome del tipo generico e non risalgono la
+         * gerarchia. Google accetta l'elenco e usa il tipo più specifico.
+         */
+        '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
         '@id': `${SITE_URL}/#azienda`,
         name: AZIENDA.nome,
+        legalName: AZIENDA.ragioneSociale,
+        alternateName: AZIENDA.nomeBreve,
         description: `Impresa edile siciliana (movimento terra, scavi, opere in pietra), concessionario autorizzato Piscine Rocks Design in ${AZIENDA.zona}.`,
         url: SITE_URL,
         telephone: AZIENDA.telefonoRaw,
@@ -127,6 +145,14 @@ export function schemaAzienda() {
             postalCode: AZIENDA.sede.cap,
             addressRegion: AZIENDA.sede.siglaProvincia,
             addressCountry: 'IT',
+        },
+        contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'customer service',
+            telephone: AZIENDA.telefonoRaw,
+            email: AZIENDA.email,
+            areaServed: 'IT',
+            availableLanguage: ['it', 'en'],
         },
         vatID: AZIENDA.piva,
         taxID: AZIENDA.piva,

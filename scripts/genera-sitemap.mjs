@@ -1,26 +1,23 @@
 /** Genera dist/sitemap.xml e dist/robots.txt dalle rotte pubbliche. */
 import fs from 'fs/promises'
 import path from 'path'
+import { datePagine } from './date-pagine.mjs'
 import { ROTTE } from './rotte.mjs'
 import { SITE_URL, ANTEPRIMA } from '../src/data/site.js'
 
 const DIST = path.resolve('./dist')
 
 /**
- * `lastmod` va omesso, non inventato.
- *
- * Prima ci finiva la data della compilazione, uguale per tutte e 25 le voci:
- * a ogni pubblicazione il sito dichiarava che *ogni* pagina era cambiata. È
- * un segnale che i motori imparano in fretta a ignorare, e quando una pagina
- * cambia davvero non lo crede più nessuno.
- *
- * La data vera per rotta si ricaverebbe dal commit che ha toccato l'ultima
- * volta i file che la compongono, ma una rotta nasce da parecchi file — dati,
- * componenti, contenuti condivisi — e la corrispondenza sarebbe comunque
- * approssimativa. Meglio nessuna dichiarazione che una falsa: `lastmod` è
- * facoltativo, e i motori sanno benissimo datare le pagine da soli.
+ * `lastmod`: la data dell'ultimo commit che ha toccato i file della rotta, da
+ * git o dalla sua copia in `scripts/date-pagine.json` quando Hostinger compila
+ * senza storia. Mai la data della compilazione. Vedi scripts/date-pagine.mjs.
  */
 const voci = ROTTE.filter(r => !r.esclusaDaSitemap)
+const { date, origine } = datePagine(voci)
+const senzaData = voci.filter(r => !date.get(r.percorso)).map(r => r.percorso)
+if (senzaData.length) {
+    console.warn(`— sitemap: ${senzaData.length} URL senza lastmod (date da ${origine}): ${senzaData.join(', ')}`)
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -28,7 +25,7 @@ ${voci
     .map(
         r => `  <url>
     <loc>${SITE_URL}${r.percorso === '/' ? '/' : r.percorso}</loc>
-    <changefreq>${r.frequenza}</changefreq>
+${date.get(r.percorso) ? `    <lastmod>${date.get(r.percorso)}</lastmod>\n` : ''}    <changefreq>${r.frequenza}</changefreq>
     <priority>${r.priorita.toFixed(1)}</priority>
   </url>`,
     )
@@ -82,8 +79,21 @@ const ASSISTENTI = [
     'Bytespider',
 ]
 
+/**
+ * Content Signals (contentsignals.org): come si possono usare i contenuti una
+ * volta letti. `search` = indicizzare e mostrare nei risultati; `ai-input` =
+ * usarli per rispondere in tempo reale (citazioni, riassunti); `ai-train` =
+ * addestrare modelli. Tutti `yes`, coerente con il resto del file: il sito
+ * vuole essere citato, e ammette già CCBot, `Google-Extended` e
+ * `Applebot-Extended`, cioè non si oppone all'addestramento. Se un giorno la
+ * scelta cambia, va cambiata insieme a quei tre: un `ai-train=no` qui con
+ * `Google-Extended` ammesso sotto sarebbe una dichiarazione contraddittoria.
+ */
+const SEGNALI = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes'
+
 const GRUPPO_ASSISTENTI = `# Assistenti conversazionali: ammessi di proposito.
 ${ASSISTENTI.map(a => `User-agent: ${a}`).join('\n')}
+${SEGNALI}
 Allow: /
 Disallow: /download/
 `
@@ -99,7 +109,11 @@ const robots = ANTEPRIMA
 User-agent: *
 Disallow: /
 `
-    : `User-agent: *
+    : `# Content-Signal: search, ai-input e ai-train tutti «yes», di proposito.
+# Vogliamo che gli assistenti imparino il marchio Piscine Rocks Design e chi lo
+# realizza in Sicilia, e che ci mandino richieste di sopralluogo.
+User-agent: *
+${SEGNALI}
 Allow: /
 Disallow: /download/
 
@@ -112,4 +126,4 @@ Sitemap: ${SITE_URL}/sitemap.xml
 await fs.mkdir(DIST, { recursive: true })
 await fs.writeFile(path.join(DIST, 'sitemap.xml'), sitemap)
 await fs.writeFile(path.join(DIST, 'robots.txt'), robots)
-console.log(`✓ sitemap.xml (${voci.length} URL) e robots.txt${ANTEPRIMA ? ' — anteprima: robots chiude tutto' : ''}`)
+console.log(`✓ sitemap.xml (${voci.length} URL, ${voci.length - senzaData.length} con lastmod da ${origine}) e robots.txt${ANTEPRIMA ? ' — anteprima: robots chiude tutto' : ''}`)
