@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from './lib/instradamento'
 import App, { precaricaRotta } from './App.jsx'
+import { registraStrumenti } from './lib/webmcp'
 import './index.css'
 // Nocturne definisce i token e le classi del sistema visivo, `pagina.css`
 // l'impaginazione del file approvato: entrambi dopo Tailwind, così vincono.
@@ -34,6 +35,10 @@ const albero = (
 // e React ritenta quando il codice c'è.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const percorso = window.location.pathname.slice(base.length) || '/'
+
+// Strumenti WebMCP per gli assistenti nel browser: subito, senza attendere
+// l'idratazione (vedi src/lib/webmcp.js).
+registraStrumenti()
 
 precaricaRotta(percorso)
     .catch(() => {})

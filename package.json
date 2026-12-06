@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/genera-sitemap.mjs && node scripts/genera-llms.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/genera-sitemap.mjs && node scripts/genera-llms.mjs && node scripts/genera-markdown.mjs && node scripts/genera-well-known.mjs",
     "preview": "vite preview",
     "lint": "oxlint",
     "brand": "node scripts/build-brand-assets.mjs",

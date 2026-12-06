@@ -3,6 +3,7 @@ import { Link, useNavigate } from '../lib/instradamento'
 import { AZIENDA } from '../data/site'
 import { inviaLead, INVIATO, RIPIEGO_POSTA } from '../lib/invia-lead'
 import { useLingua } from '../i18n/lingua'
+import { STRUMENTO_SOPRALLUOGO } from '../lib/webmcp'
 
 const VUOTO = {
     nome: '',
@@ -96,7 +97,10 @@ export default function ModuloPagina() {
                 : ''
 
     return (
-        <form className="pg-modulo" onSubmit={invia} noValidate>
+        <form className="pg-modulo" onSubmit={invia} noValidate
+            toolname={STRUMENTO_SOPRALLUOGO.name}
+            tooldescription={STRUMENTO_SOPRALLUOGO.description}
+        >
             <div className="pg-coppia">
                 <div className="field">
                     <label htmlFor="nome">{t('Nome e cognome', 'Full name')}</label>

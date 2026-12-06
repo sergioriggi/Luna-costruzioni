@@ -5,6 +5,7 @@ import { useLingua } from '../i18n/lingua'
 import { inviaLead, INVIATO, RIPIEGO_POSTA } from '../lib/invia-lead'
 import BottoneWhatsApp from './BottoneWhatsApp'
 import BottoneTelefono from './BottoneTelefono'
+import { STRUMENTO_SOPRALLUOGO } from '../lib/webmcp'
 
 const VUOTO = {
     nome: '',
@@ -188,7 +189,10 @@ export default function ModuloContatto({
     })
 
     return (
-        <form onSubmit={invia} noValidate className="scheda">
+        <form onSubmit={invia} noValidate className="scheda"
+            toolname={STRUMENTO_SOPRALLUOGO.name}
+            tooldescription={STRUMENTO_SOPRALLUOGO.description}
+        >
             <h2 className={compatto ? 'font-display text-xl' : 'font-display text-2xl sm:text-[1.75rem]'}>
                 {titolo ?? t('Chiedi un preventivo', 'Ask for a quote')}
             </h2>

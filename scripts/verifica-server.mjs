@@ -44,6 +44,27 @@ for (const percorso of ['/galleria', '/galleria/', '/quanto-costa', '/piscine-ro
     verifica(`${percorso} porta markup pre-renderizzato`, corpo.includes('<h1') || corpo.includes('<h2'))
 }
 
+// ── risorse per gli agenti ───────────────────────────────────────────────
+for (const percorso of ['/', '/quanto-costa', '/galleria/']) {
+    const r = await chiedi(percorso, { headers: { accept: 'text/markdown' } })
+    verifica(`${percorso} con Accept: text/markdown risponde 200`, r.status === 200, `ricevuto ${r.status}`)
+    verifica(`${percorso} con Accept: text/markdown è Markdown`, (r.headers.get('content-type') ?? '').includes('text/markdown'),
+        r.headers.get('content-type') ?? 'nessun Content-Type')
+    const corpo = await r.text()
+    verifica(`${percorso} in Markdown ha un titolo`, /^# /m.test(corpo) && !corpo.includes('<div'))
+}
+{
+    const r = await chiedi('/')
+    verifica('/ dichiara le risorse con Link', /rel="describedby"/.test(r.headers.get('link') ?? ''), r.headers.get('link') ?? 'nessun Link')
+    verifica('/ varia secondo Accept', /accept/i.test(r.headers.get('vary') ?? ''), r.headers.get('vary') ?? 'nessun Vary')
+    const carta = await chiedi('/.well-known/mcp/server-card.json')
+    verifica('MCP Server Card risponde 200', carta.status === 200, `ricevuto ${carta.status}`)
+    if (carta.status === 200) {
+        const json = await carta.json()
+        verifica('MCP Server Card ha nome e strumenti', Boolean(json.serverInfo?.name) && json.tools?.length > 0)
+    }
+}
+
 // ── vecchie pagine provinciali: 301 verso l'ancora ─────────────────────
 for (const percorso of ['/piscine-rocks-design/palermo', '/piscine-rocks-design/enna/', '/piscine-rocks-design/agrigento/index.html']) {
     const r = await chiedi(percorso)

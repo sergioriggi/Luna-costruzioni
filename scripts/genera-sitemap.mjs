@@ -1,26 +1,52 @@
 /** Genera dist/sitemap.xml e dist/robots.txt dalle rotte pubbliche. */
 import fs from 'fs/promises'
 import path from 'path'
+import { execFileSync } from 'child_process'
 import { ROTTE } from './rotte.mjs'
 import { SITE_URL, ANTEPRIMA } from '../src/data/site.js'
 
 const DIST = path.resolve('./dist')
 
 /**
- * `lastmod` va omesso, non inventato.
+ * `lastmod`: la data dell'ultimo commit che ha toccato i file della rotta.
  *
- * Prima ci finiva la data della compilazione, uguale per tutte e 25 le voci:
- * a ogni pubblicazione il sito dichiarava che *ogni* pagina era cambiata. È
- * un segnale che i motori imparano in fretta a ignorare, e quando una pagina
- * cambia davvero non lo crede più nessuno.
+ * Fino al 6 dicembre 2026 si ometteva, perché la prima versione ci metteva la
+ * data della compilazione, uguale per tutte le voci: a ogni pubblicazione il
+ * sito dichiarava che *ogni* pagina era cambiata, e i motori imparano presto a
+ * non crederci. Ora la data è per rotta e viene da git: i file di ciascuna
+ * sono in `sorgenti` (scripts/rotte.mjs), e un ritocco a una pagina sposta la
+ * data di quella pagina soltanto.
  *
- * La data vera per rotta si ricaverebbe dal commit che ha toccato l'ultima
- * volta i file che la compongono, ma una rotta nasce da parecchi file — dati,
- * componenti, contenuti condivisi — e la corrispondenza sarebbe comunque
- * approssimativa. Meglio nessuna dichiarazione che una falsa: `lastmod` è
- * facoltativo, e i motori sanno benissimo datare le pagine da soli.
+ * Senza storia git utilizzabile — cartella senza `.git`, o clone con un solo
+ * commit, dove ogni file risulterebbe toccato dall'ultimo — non si inventa:
+ * gli articoli della guida ripiegano sulla data `pubblicato`, che è vera, e
+ * le altre pagine escono senza `lastmod`, come prima. Mai la data di build.
  */
 const voci = ROTTE.filter(r => !r.esclusaDaSitemap)
+
+function git(argomenti) {
+    try {
+        return execFileSync('git', argomenti, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    } catch {
+        return ''
+    }
+}
+
+const storiaUtilizzabile = Number(git(['rev-list', '--count', 'HEAD'])) > 1
+
+function dataDi(rotta) {
+    if (storiaUtilizzabile && rotta.sorgenti?.length) {
+        const data = git(['log', '-1', '--format=%cs', '--', ...rotta.sorgenti])
+        if (/^\d{4}-\d{2}-\d{2}$/.test(data)) return data
+    }
+    return rotta.pubblicato ?? null
+}
+
+const date = new Map(voci.map(r => [r.percorso, dataDi(r)]))
+const senzaData = voci.filter(r => !date.get(r.percorso)).map(r => r.percorso)
+if (senzaData.length) {
+    console.warn(`— sitemap: ${senzaData.length} URL senza lastmod (storia git ${storiaUtilizzabile ? 'presente' : 'assente o di un solo commit'}).`)
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -28,7 +54,7 @@ ${voci
     .map(
         r => `  <url>
     <loc>${SITE_URL}${r.percorso === '/' ? '/' : r.percorso}</loc>
-    <changefreq>${r.frequenza}</changefreq>
+${date.get(r.percorso) ? `    <lastmod>${date.get(r.percorso)}</lastmod>\n` : ''}    <changefreq>${r.frequenza}</changefreq>
     <priority>${r.priorita.toFixed(1)}</priority>
   </url>`,
     )
@@ -82,8 +108,21 @@ const ASSISTENTI = [
     'Bytespider',
 ]
 
+/**
+ * Content Signals (contentsignals.org): come si possono usare i contenuti una
+ * volta letti. `search` = indicizzare e mostrare nei risultati; `ai-input` =
+ * usarli per rispondere in tempo reale (citazioni, riassunti); `ai-train` =
+ * addestrare modelli. Tutti `yes`, coerente con il resto del file: il sito
+ * vuole essere citato, e ammette già CCBot, `Google-Extended` e
+ * `Applebot-Extended`, cioè non si oppone all'addestramento. Se un giorno la
+ * scelta cambia, va cambiata insieme a quei tre: un `ai-train=no` qui con
+ * `Google-Extended` ammesso sotto sarebbe una dichiarazione contraddittoria.
+ */
+const SEGNALI = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes'
+
 const GRUPPO_ASSISTENTI = `# Assistenti conversazionali: ammessi di proposito.
 ${ASSISTENTI.map(a => `User-agent: ${a}`).join('\n')}
+${SEGNALI}
 Allow: /
 Disallow: /download/
 `
@@ -100,6 +139,7 @@ User-agent: *
 Disallow: /
 `
     : `User-agent: *
+${SEGNALI}
 Allow: /
 Disallow: /download/
 

@@ -48,7 +48,7 @@ npm run dev        # http://localhost:5173
 Per compilare e verificare il sito di produzione:
 
 ```bash
-npm run build      # bundle + pre-rendering + sitemap + llms.txt
+npm run build      # bundle + pre-rendering + sitemap + llms.txt + Markdown
 npm run verifica   # controllo conformità alle direttive Rocks Design
 npm run preview    # anteprima identica alla produzione
 ```
@@ -245,6 +245,13 @@ locali tecnici o mezzi d'opera: sono contenuti vietati dalla casa madre a tutela
   pubblica la mappa dell'entità — chi è Luna, di chi è la tecnologia, che cosa
   il sito non afferma. Solo in produzione: su indirizzo provvisorio non viene
   emesso.
+- **Agenti**: `robots.txt` dichiara i Content Signals (`search`, `ai-input`,
+  `ai-train`, tutti `yes`); la sitemap data ogni URL con l'ultimo commit che
+  ha toccato i suoi file (`sorgenti` in `scripts/rotte.mjs`); ogni pagina
+  indicizzabile ha la sua versione `index.md`, servita a chi chiede
+  `Accept: text/markdown`; l'HTML porta un header `Link` verso `llms.txt` e la
+  MCP Server Card (`/.well-known/mcp/server-card.json`), che descrive gli
+  strumenti WebMCP registrati dalla pagina (`src/lib/webmcp.js`).
 - **Prestazioni**: font self-hostati, CSS unico, immagini WebP responsive,
   nessuna richiesta a domini terzi al primo caricamento.
 
@@ -466,6 +473,8 @@ scripts/
   prerender.mjs            pre-rendering statico
   genera-sitemap.mjs       sitemap.xml e robots.txt
   genera-llms.mjs          llms.txt, la mappa per gli assistenti
+  genera-markdown.mjs      index.md di ogni pagina, per gli agenti
+  genera-well-known.mjs    .well-known/mcp/server-card.json
   verifica-conformita.mjs  controllo direttive Rocks Design
 src/
   components/         header, footer, moduli, galleria, SEO, immagini
