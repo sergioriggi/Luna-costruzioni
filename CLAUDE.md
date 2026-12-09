@@ -31,3 +31,13 @@ resta una PR che unisce Sergio.
 ## Regole di testo
 
 Mai scrivere che Luna ha realizzato piscine in Sicilia, e mai scrivere che non le ha realizzate (Sergio, 22/10/2026). Il credito foto/video è solo "Piscine Rocks Design": mai una regione o una città (niente Lombardia, Marche, Varese) (Sergio, 22/10/2026).
+
+## Province servite
+
+Luna lavora in sette province: Agrigento, Caltanissetta, Catania, Enna,
+Messina, Ragusa, Siracusa. Palermo e Trapani non sono servite (Sergio,
+ribadito il 9/12/2026): non devono comparire in nessuna pagina, articolo,
+post, annuncio o scheda Google, nemmeno come esempio, località o fonte.
+Mai «tutta la Sicilia», «tutta l'isola» o «nove province». L'elenco sta
+solo in `PROVINCE` di `src/data/site.js`; `npm run verifica` blocca la CI
+se «Palermo» o «Trapani» compaiono nel sito compilato.
