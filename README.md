@@ -90,7 +90,7 @@ npm run preview    # anteprima identica alla produzione
 | `/domande-frequenti` | FAQ | Permessi, costi, manutenzione, tempi |
 | `/azienda` | Chi siamo | L'impresa, gli impegni, le province |
 | `/contatti` | Contatti | NAP completo + modulo |
-| `/piscine-rocks-design/sicilia` | Sicilia | Una pagina per tutta l'isola: il testo comune una volta sola, poi una sezione per provincia con ancora (`#catania`, `#messina`, …). I vecchi `/piscine-rocks-design/<provincia>` rispondono 301 verso l'ancora |
+| `/piscine-rocks-design/sicilia` | Sicilia | Una pagina per le sette province servite: il testo comune una volta sola, poi una sezione per provincia con ancora (`#catania`, `#messina`, …). I vecchi `/piscine-rocks-design/<provincia>` rispondono 301 verso l'ancora |
 | `/privacy`, `/cookie-policy` | Note legali | GDPR, `noindex` |
 
 Contenuti e dati stanno in `src/data/`:

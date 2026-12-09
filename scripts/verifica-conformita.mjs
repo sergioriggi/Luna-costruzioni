@@ -322,6 +322,9 @@ try {
 // mesi dopo la decisione; questo controllo impedisce che tornino.
 {
     const escluse = /palermo|trapani/i
+    // Stessa regola in CLAUDE.md: mai «tutta la Sicilia», «tutta l'isola»,
+    // «nove province» (Luna non copre tutta l'isola).
+    const frasi = /tutta (?:la )?sicilia|tutta l['’]isola|nove province|nine provinces/i
     async function cammina(dir) {
         for (const voce of await fs.readdir(dir, { withFileTypes: true })) {
             const pieno = path.join(dir, voce.name)
@@ -330,6 +333,8 @@ try {
                 const testo = await fs.readFile(pieno, 'utf8')
                 const m = testo.match(escluse)
                 if (m) errori.push(`${path.relative(DIST, pieno)}: compare «${m[0]}», provincia non servita.`)
+                const f = testo.match(frasi)
+                if (f) errori.push(`${path.relative(DIST, pieno)}: compare «${f[0]}», ma Luna lavora in sette province, non in tutta l'isola.`)
             }
         }
     }

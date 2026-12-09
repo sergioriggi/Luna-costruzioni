@@ -54,8 +54,8 @@ export default {
         },
         {
             tipo: 'p',
-            it: 'In pratica: se il tuo Comune classifica la piscina come nuova costruzione, serve il permesso di costruire. Se non lo fa, il titolo può essere un altro. La domanda «SCIA o permesso di costruire?» non ha una risposta valida per tutta l’isola. Ce l’ha per il tuo terreno, e la dà un tecnico abilitato dopo aver letto il piano regolatore del tuo Comune.',
-            en: 'In practice: if your municipality classifies the pool as new construction, you need a building permit. If it does not, a different kind of consent may apply. The question “SCIA or building permit?” has no single answer for the whole island. It has one for your plot, and a qualified professional gives it after reading your municipality’s local plan.',
+            it: 'In pratica: se il tuo Comune classifica la piscina come nuova costruzione, serve il permesso di costruire. Se non lo fa, il titolo può essere un altro. La domanda «SCIA o permesso di costruire?» non ha una risposta valida per ogni Comune siciliano. Ce l’ha per il tuo terreno, e la dà un tecnico abilitato dopo aver letto il piano regolatore del tuo Comune.',
+            en: 'In practice: if your municipality classifies the pool as new construction, you need a building permit. If it does not, a different kind of consent may apply. The question “SCIA or building permit?” has no single answer for all of Sicily’s municipalities. It has one for your plot, and a qualified professional gives it after reading your municipality’s local plan.',
         },
         {
             tipo: 'nota',
@@ -136,8 +136,8 @@ export default {
         },
         {
             tipo: 'nota',
-            it: 'Questo articolo riassume norme generali e non sostituisce il parere del tuo tecnico. Le regole del tuo Comune e i vincoli del tuo terreno contano più di qualsiasi testo valido per tutta l’isola.',
-            en: 'This article summarises general rules and is no substitute for advice from your own professional. The rules of your municipality and the constraints on your plot count for more than any text written for the whole island.',
+            it: 'Questo articolo riassume norme generali e non sostituisce il parere del tuo tecnico. Le regole del tuo Comune e i vincoli del tuo terreno contano più di qualsiasi testo scritto per la Sicilia in generale.',
+            en: 'This article summarises general rules and is no substitute for advice from your own professional. The rules of your municipality and the constraints on your plot count for more than any text written for Sicily in general.',
         },
     ],
 

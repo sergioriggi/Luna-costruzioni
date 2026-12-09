@@ -208,7 +208,7 @@ export default function Sicilia() {
             <Sezione sfondo="bg-superficie">
                 <IntestazioneSezione
                     occhiello={t('Domande', 'Questions')}
-                    titolo={t('Tre domande che arrivano da tutta l’isola', 'Three questions we hear from across the island')}
+                    titolo={t('Due domande che ci fanno in ogni provincia', 'Two questions we hear in every province')}
                 />
                 <div className="mx-auto mt-10 max-w-3xl divide-y divide-testo/16 border-y border-testo/16">
                     {FAQ.map(v => (
