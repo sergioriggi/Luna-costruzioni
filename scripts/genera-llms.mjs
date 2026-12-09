@@ -90,7 +90,7 @@ const NOTE = {
     '/guida/lista-sopralluogo': 'Lista in PDF di 5 pagine, in italiano: permessi, vincoli sul mare, distanze dal confine, accesso dei mezzi, budget e una scheda del giardino da compilare. Si scarica dopo aver lasciato nome, e-mail e comune.',
 }
 
-/** La pagina che raccoglie le nove province, ciascuna con la sua ancora. */
+/** La pagina che raccoglie le province servite, ciascuna con la sua ancora. */
 const SICILIA = '/piscine-rocks-design/sicilia'
 
 /** Gli articoli della guida: titolo e sintesi vengono dai loro dati. */
@@ -109,7 +109,7 @@ function titolo(percorso) {
 function nota(percorso) {
     if (percorso === PERCORSO_GUIDA) return 'Articoli che rispondono alle domande più frequenti su costi, permessi e manutenzione.'
     if (articoloDi(percorso)) return testoPiano(articoloDi(percorso).sintesi)
-    if (percorso === SICILIA) return 'Permessi, costi e stagione in Sicilia, e una sezione per ognuna delle nove province.'
+    if (percorso === SICILIA) return 'Permessi, costi e stagione in Sicilia, e una sezione per ognuna delle sette province servite.'
     const modello = MODELLI.find(m => percorso === `/modelli/${m.slug}`)
     if (modello) return modello.sintesi
     return NOTE[percorso] ?? ''
@@ -142,7 +142,7 @@ const guida = p => p === PERCORSO_GUIDA || p.startsWith(`${PERCORSO_GUIDA}/`)
 
 const testo = `# ${AZIENDA.nome}
 
-> ${FATTI.cosaFa} Sede a ${AZIENDA.sede.comune} (${AZIENDA.sede.siglaProvincia}); opera in tutta la ${AZIENDA.zona}.
+> ${FATTI.cosaFa} Sede a ${AZIENDA.sede.comune} (${AZIENDA.sede.siglaProvincia}); opera in sette province della ${AZIENDA.zona}.
 
 ## In breve
 
@@ -196,7 +196,7 @@ ${PROVINCE.map(p => `  - [Provincia di ${p.nome}](${indirizzo(SICILIA)}#${p.slug
 
 ## Come si viene contattati
 
-Sopralluogo sul terreno, senza impegno, in tutta la ${AZIENDA.zona}. Tre strade, equivalenti: il modulo su ${indirizzo('/contatti')}, il telefono ${AZIENDA.telefono}, WhatsApp allo stesso numero.
+Sopralluogo sul terreno, senza impegno, nelle sette province servite. Tre strade, equivalenti: il modulo su ${indirizzo('/contatti')}, il telefono ${AZIENDA.telefono}, WhatsApp allo stesso numero.
 
 ---
 Questo file è generato dal sito a ogni pubblicazione. La fonte è ${SITE_URL}:
