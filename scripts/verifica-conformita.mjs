@@ -316,6 +316,26 @@ try {
     errori.push('.htaccess assente in dist/.')
 }
 
+// 10-bis. Palermo e Trapani non sono province servite (decisione di Sergio,
+// ribadita il 9 dicembre 2026): non devono comparire in nessun file
+// pubblicato — pagine, JS, llms.txt, Markdown, sitemap. Erano rimaste per
+// mesi dopo la decisione; questo controllo impedisce che tornino.
+{
+    const escluse = /palermo|trapani/i
+    async function cammina(dir) {
+        for (const voce of await fs.readdir(dir, { withFileTypes: true })) {
+            const pieno = path.join(dir, voce.name)
+            if (voce.isDirectory()) await cammina(pieno)
+            else if (/\.(html|js|txt|md|xml|json|webmanifest)$/.test(voce.name) || voce.name === '.htaccess') {
+                const testo = await fs.readFile(pieno, 'utf8')
+                const m = testo.match(escluse)
+                if (m) errori.push(`${path.relative(DIST, pieno)}: compare «${m[0]}», provincia non servita.`)
+            }
+        }
+    }
+    await cammina(DIST)
+}
+
 // 11. Le precariche della foto d'apertura devono combaciare con la foto.
 // Se un domani cambia lo srcset in Foto.jsx e non in prerender.mjs, il
 // browser scaricherebbe la precarica E poi l'immagine vera: il doppio dei

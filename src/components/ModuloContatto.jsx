@@ -198,8 +198,8 @@ export default function ModuloContatto({
             </h2>
             <p className="mt-2 text-sm text-neutro-500">
                 {t(
-                    `Sopralluogo sul terreno, senza impegno, in tutta la ${AZIENDA.zona}.`,
-                    'Site survey on your land, with no obligation, anywhere in Sicily.',
+                    `Sopralluogo sul terreno, senza impegno, nelle sette province in cui lavoriamo.`,
+                    'Site survey on your land, with no obligation, in the seven provinces we work in.',
                 )}
             </p>
 

@@ -28,7 +28,7 @@ export const FATTI = {
     /** Home, credenziali; /piscine-rocks-design/sicilia. */
     impresaEdile: 'Impresa edile: scavi e cantiere con mezzi e maestranze nostre.',
     /** Home e pagina Sicilia. */
-    zona: `Tutta la ${AZIENDA.zona}: ${PROVINCE_ELENCO}.`,
+    zona: `${AZIENDA.zona}, province di ${PROVINCE_ELENCO}.`,
     /** `PREZZO` e la FAQ «Quanto costa?» della home. */
     prezzo: `${PREZZO.testo.charAt(0).toUpperCase()}${PREZZO.testo.slice(1)}. Il prezzo finale dipende da dimensioni, accessibilità del giardino e finiture.`,
     /** Ovunque sul sito. */

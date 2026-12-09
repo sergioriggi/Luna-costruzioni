@@ -80,7 +80,7 @@ for (const percorso of ANTEPRIMA ? [] : ['/', '/quanto-costa', '/galleria/']) {
 }
 
 // ── vecchie pagine provinciali: 301 verso l'ancora ─────────────────────
-for (const percorso of ['/piscine-rocks-design/palermo', '/piscine-rocks-design/enna/', '/piscine-rocks-design/agrigento/index.html']) {
+for (const percorso of ['/piscine-rocks-design/catania', '/piscine-rocks-design/enna/', '/piscine-rocks-design/agrigento/index.html']) {
     const r = await chiedi(percorso)
     const slug = percorso.split('/')[2]
     verifica(`${percorso} risponde 301`, r.status === 301, `ricevuto ${r.status}`)
@@ -177,7 +177,7 @@ const posta = (corpo) =>
 
 const VALIDO = {
     nome: 'Mario Rossi', email: 'mario@example.it', telefono: '3330000000',
-    comune: 'Palermo', consenso: true, messaggio: 'Buongiorno.',
+    comune: 'Catania', consenso: true, messaggio: 'Buongiorno.',
 }
 
 {

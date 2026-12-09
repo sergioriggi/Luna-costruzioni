@@ -129,7 +129,7 @@ export function montaSito(app, { cartellaSito, politicaContenuti }) {
     })
 
     /**
-     * Le nove pagine provinciali di prima: 301 verso la loro sezione della
+     * Le pagine provinciali di prima: 301 verso la loro sezione della
      * pagina Sicilia. Stessa regola del `RewriteRule … [R=301,NE]` nel
      * .htaccess; qui l'elenco viene da `PROVINCE`, quindi non può divergere.
      */

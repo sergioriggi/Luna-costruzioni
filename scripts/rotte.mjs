@@ -57,7 +57,7 @@ export const ROTTE = [
     { percorso: '/come-lavoriamo', priorita: 0.7, frequenza: 'yearly', sorgenti: ['src/pages/ComeLavoriamo.jsx', 'src/data/content.js'] },
     { percorso: '/domande-frequenti', priorita: 0.7, frequenza: 'monthly', sorgenti: ['src/pages/Faq.jsx', 'src/data/content.js'] },
     { percorso: '/contatti', priorita: 0.9, frequenza: 'yearly', sorgenti: ['src/pages/Contatti.jsx', 'src/components/ModuloContatto.jsx'] },
-    // Una pagina per tutta l'isola, con una sezione per provincia. Le nove
+    // Una pagina per le province servite, con una sezione ciascuna. Le
     // pagine provinciali di prima rispondono 301 verso la loro ancora.
     { percorso: '/piscine-rocks-design/sicilia', priorita: 0.8, frequenza: 'monthly', sorgenti: ['src/pages/Sicilia.jsx'] },
     ...ROTTE_GUIDA,

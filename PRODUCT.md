@@ -42,7 +42,9 @@ non l'inventrice, e il sito lo dichiara apertamente.
 
 ## Operating Context
 
-- Copertura: tutte le nove province siciliane, con una pagina Sicilia e
+- Copertura: sette province siciliane (Agrigento, Caltanissetta, Catania,
+  Enna, Messina, Ragusa, Siracusa; Palermo e Trapani escluse, decisione di
+  Sergio), con una pagina Sicilia e
   una sezione per provincia (`src/data/site.js`, `PROVINCE`).
 - Il cliente confronta tipicamente con la piscina tradizionale in cemento
   armato (`/piscina-in-cemento-o-rocks-design`) e valuta costi, permessi e tempi prima di

@@ -2,13 +2,13 @@ import { PROVINCE } from '../data/site'
 import { useLingua } from '../i18n/lingua'
 
 /**
- * La Sicilia con i nove capoluoghi, in SVG dentro la pagina: niente librerie
+ * La Sicilia con i capoluoghi delle province servite, in SVG dentro la pagina: niente librerie
  * di mappe, niente richieste a terzi, qualche centinaio di byte.
  *
  * Il contorno è una linea di costa semplificata (una cinquantina di punti),
  * proiettata da longitudine e latitudine reali con la correzione del coseno a
  * 37,5° N: le proporzioni dell'isola sono giuste, il dettaglio no, e non deve
- * esserlo — serve a dire «tutta l'isola», non a orientarsi.
+ * esserlo — serve a dire dove lavoriamo, non a orientarsi.
  *
  * È decorativa: i collegamenti alle province stanno nell'elenco accanto, che
  * è testo vero, leggibile e navigabile da tastiera. Qui ogni capoluogo è un
@@ -20,12 +20,10 @@ const COSTA =
 
 /** Capoluoghi proiettati come la costa; `a` è l'ancoraggio dell'etichetta. */
 const CAPOLUOGHI = {
-    palermo: { x: 255, y: 82, a: 'middle', dy: 34 },
     catania: { x: 667, y: 268, a: 'end', dx: -14 },
     messina: { x: 776, y: 61, a: 'end', dx: -14, dy: 18 },
     siracusa: { x: 714, y: 397, a: 'end', dx: -14 },
     ragusa: { x: 581, y: 439, a: 'end', dx: -14 },
-    trapani: { x: 53, y: 112, a: 'start', dx: 14, dy: 18 },
     agrigento: { x: 308, y: 325, a: 'end', dx: -14, dy: 5 },
     caltanissetta: { x: 422, y: 271, a: 'start', dx: 22, dy: 30 },
     enna: { x: 474, y: 247, a: 'start', dx: 14, dy: -8 },
@@ -35,7 +33,7 @@ export default function MappaSicilia() {
     const { t } = useLingua()
     return (
         <figure className="pg-mappa">
-            <svg viewBox="0 0 820 530" role="img" aria-label={t('Mappa della Sicilia con i nove capoluoghi di provincia', 'Map of Sicily with its nine provincial capitals')}>
+            <svg viewBox="0 0 820 530" role="img" aria-label={t('Mappa della Sicilia con le sette province in cui lavoriamo', 'Map of Sicily with the seven provinces we work in')}>
                 <path d={COSTA} className="pg-mappa-isola" />
                 {PROVINCE.map(p => {
                     const c = CAPOLUOGHI[p.slug]
