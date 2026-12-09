@@ -33,7 +33,7 @@ export default {
             'Permesso di costruire, vincolo paesaggistico e fascia dei 150 metri: cosa serve per una piscina interrata in Sicilia, con le norme citate.',
     },
 
-    foto: 'villa-con-spiaggia-in-ghiaia',
+    foto: 'oasi-con-pontile',
 
     corpo: [
         {
@@ -49,7 +49,7 @@ export default {
         },
         {
             tipo: 'p',
-            it: `Il punto che decide quasi tutto sta nell'[articolo 3 del DPR 380](${DPR_380_ART_3}): un intervento pertinenziale conta come **nuova costruzione** quando le norme tecniche del piano regolatore lo qualificano così, oppure quando realizza un volume superiore al 20% del volume dell'edificio principale. Le nuove costruzioni richiedono il **permesso di costruire**: lo dice l'[articolo 10 del DPR 380](${DPR_380_ART_10}), e per la Sicilia l'articolo 5 della legge regionale 16/2016.`,
+            it: `Il punto che decide quasi tutto sta nell'[articolo 3 del DPR 380](${DPR_380_ART_3}): un intervento pertinenziale conta come **nuova costruzione** quando le norme tecniche del piano regolatore lo qualificano così, oppure quando realizza un volume superiore al 20% del volume dell'edificio principale. Le nuove costruzioni richiedono il **permesso di costruire**: lo dice l'[articolo 10 del DPR 380](${DPR_380_ART_10}), e in Sicilia l'articolo 5 della legge regionale 16/2016.`,
             en: `The point that decides almost everything is in [Article 3 of Decree 380](${DPR_380_ART_3}): an ancillary structure counts as **new construction** when the technical rules of the local plan classify it that way, or when it creates a volume greater than 20% of the volume of the main building. New construction requires a **building permit** (permesso di costruire): that is [Article 10 of Decree 380](${DPR_380_ART_10}), and in Sicily Article 5 of Regional Law 16/2016.`,
         },
         {
@@ -120,7 +120,7 @@ export default {
         { tipo: 'h2', it: 'Chi segue la pratica', en: 'Who handles the application' },
         {
             tipo: 'p',
-            it: 'La pratica la firma un tecnico abilitato: geometra, architetto o ingegnere. Puoi affidarla al tuo professionista di fiducia. Se preferisci, Luna Costruzioni, concessionario autorizzato Piscine Rocks Design per la Sicilia, può occuparsi anche del disbrigo delle pratiche: è un servizio a parte, quotato separatamente dai lavori, e lo attivi solo se vuoi.',
+            it: 'La pratica la firma un tecnico abilitato: geometra, architetto o ingegnere. Puoi affidarla al tuo professionista di fiducia. Se preferisci, Luna Costruzioni, uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia, può occuparsi anche del disbrigo delle pratiche: è un servizio a parte, quotato separatamente dai lavori, e lo attivi solo se vuoi.',
             en: 'The application is signed by a qualified professional: a surveyor (geometra), architect or engineer. You can give it to the professional you already trust. If you prefer, Luna Costruzioni, an authorised Piscine Rocks Design dealer for Sicily, can also handle the paperwork: it is a separate service, priced separately from the works, and you take it only if you want it.',
         },
         {

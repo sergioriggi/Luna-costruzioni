@@ -103,8 +103,13 @@ export const AZIENDA = {
     nomeBreve: 'Luna Costruzioni',
     /** Che cosa fa l'azienda: viene prima del marchio del prodotto. */
     attivita: 'Piscine e opere in pietra in Sicilia',
-    ruolo: 'Concessionario Autorizzato Piscine Rocks Design',
-    ruoloEn: 'Authorised Piscine Rocks Design dealer',
+    /*
+     * Il ruolo comprende già la regione, ed è la formula di PR #26: mai
+     * «Concessionario Autorizzato … per la Sicilia», che suona come esclusiva.
+     * Chi lo usa NON aggiunge «per la ${zona}» dopo.
+     */
+    ruolo: 'uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia',
+    ruoloEn: 'one of the two authorised Piscine Rocks Design dealers in Sicily',
     zona: 'Sicilia',
     referente: 'Luciano Naro',
     telefono: '+39 340 490 0710',

@@ -11,12 +11,12 @@ import { useLingua } from '../i18n/lingua'
 /*
  * Una pagina sola per tutta l'isola.
  *
- * Prima erano nove pagine, una per provincia (oggi le province servite sono sette), uguali al 95%: cambiavano il
+ * Prima erano nove pagine, una per provincia, uguali al 95%: cambiavano il
  * nome della città, una riga d'apertura e i nomi nelle FAQ. Piscine Rocks
  * Design le ha giudicate ripetitive, e avevano ragione. Qui il testo comune —
  * com'è fatta, permessi, costi, stagione — si scrive una volta; per ogni
  * provincia resta solo ciò che è davvero suo, in una sezione con ancora
- * (`#palermo`, `#catania`, …). I vecchi indirizzi rispondono 301 verso
+ * (`#catania`, `#messina`, …). I vecchi indirizzi rispondono 301 verso
  * l'ancora giusta: vedi `public/.htaccess` e `server/sito-statico.js`.
  */
 
@@ -80,8 +80,8 @@ export default function Sicilia() {
                         <p className="testo-lungo mt-6">
                             <strong className="font-semibold text-testo">{AZIENDA.nome}</strong>{' '}
                             {t(
-                                `è ${AZIENDA.ruolo} per la ${AZIENDA.zona}. Siamo un’impresa edile: scavo, movimento terra e posa dei massi li facciamo con mezzi e squadre nostre, da Agrigento a Messina.`,
-                                'is an authorised Piscine Rocks Design dealer in Sicily. We are a building contractor: digging, earthworks and laying the boulders are done with our own machines and crews, from Agrigento to Messina.',
+                                `è ${AZIENDA.ruolo}. Siamo un’impresa edile: scavo, movimento terra e posa dei massi li facciamo con mezzi e squadre nostre, da Agrigento a Messina.`,
+                                `is ${AZIENDA.ruoloEn}. We are a building contractor: digging, earthworks and laying the boulders are done with our own machines and crews, from Agrigento to Messina.`,
                             )}
                         </p>
                         <p className="testo-lungo mt-4">
@@ -145,8 +145,8 @@ export default function Sicilia() {
                         <h3 className="text-lg">{t('Costo', 'Cost')}</h3>
                         <p className="mt-3 text-[0.95rem] leading-relaxed text-neutro-400">
                             {t(
-                                `Si parte da ${PREZZO.cifraLunga}. Da lì in su contano dimensione, accessi al giardino, modello e opere di contorno; la distanza del cantiere entra nei trasporti. Il numero vero arriva dopo il sopralluogo, che come il preventivo non costa nulla. Le voci una per una sono in`,
-                                `Prices start from €${PREZZO.daMq.toLocaleString('en-GB')} per square metre, excluding VAT. Above that, what counts is size, access to the garden, the model and the surrounding works; the distance to the site goes into transport. The real figure comes after the site visit, which, like the quote, is free. Each item is set out in`,
+                                `Si parte da ${PREZZO.cifraLunga}. Da lì in su contano dimensione, accessi al giardino, modello e opere di contorno; la distanza del cantiere entra nei trasporti. Il numero vero arriva dopo il sopralluogo sul terreno, senza impegno. Le voci una per una sono in`,
+                                `Prices start from €${PREZZO.daMq.toLocaleString('en-GB')} per square metre, excluding VAT. Above that, what counts is size, access to the garden, the model and the surrounding works; the distance to the site goes into transport. The real figure comes after the site survey on your land, with no obligation. Each item is set out in`,
                             )}{' '}
                             <Link to="/quanto-costa" className="link-sottile font-medium text-accento">
                                 {t('Quanto costa', 'Costs')}

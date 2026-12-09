@@ -47,8 +47,8 @@ const FASCIA = [
     {
         titolo: 'Concessionario autorizzato',
         titoloEn: 'Authorised dealer',
-        testo: 'Piscine Rocks Design per la Sicilia: Tecnologia Rocks Design brevettata.',
-        testoEn: 'Piscine Rocks Design for Sicily: patented Rocks Design Technology.',
+        testo: 'Uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia: Tecnologia Rocks Design brevettata.',
+        testoEn: 'One of the two authorised Piscine Rocks Design dealers in Sicily: patented Rocks Design Technology.',
     },
     {
         // Vedi la nota estesa in `content.js` (CREDENZIALI): la credenziale
@@ -180,9 +180,9 @@ const DUBBI = [
         domanda: '«Dopo la consegna, chi mi assiste?»',
         domandaEn: '“Once it is handed over, who helps me?”',
         risposta:
-            'Luna Costruzioni S.r.l.s. è concessionario autorizzato per la Sicilia: restiamo sull’isola e il referente resta Luciano Naro, lo stesso che è venuto a vedere il giardino la prima volta. Un numero, non un centralino.',
+            'Luna Costruzioni S.r.l.s. è uno dei due concessionari autorizzati in Sicilia: restiamo sull’isola e il referente resta Luciano Naro, lo stesso che è venuto a vedere il giardino la prima volta. Un numero, non un centralino.',
         rispostaEn:
-            'Luna Costruzioni S.r.l.s. is an authorised dealer for Sicily: we stay on the island and your contact stays Luciano Naro, the same person who first came to see your garden. One number, not a call centre.',
+            'Luna Costruzioni S.r.l.s. is one of the two authorised dealers in Sicily: we stay on the island and your contact stays Luciano Naro, the same person who first came to see your garden. One number, not a call centre.',
     },
     {
         domanda: '«Sarà una vasca come tante.»',
@@ -277,7 +277,7 @@ export default function Home() {
         <div className="pg">
             <Seo
                 titolo="Luna Costruzioni | Piscine Rocks Design in Sicilia"
-                descrizione="Impresa edile e concessionario autorizzato Piscine Rocks Design per la Sicilia: piscina con spiaggia in sabbia chiavi in mano, scavi con mezzi propri."
+                descrizione="Impresa edile, uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia: piscina con spiaggia in sabbia, scavi con mezzi propri."
                 percorso="/"
                 schema={[
                     schemaAzienda(),
@@ -309,7 +309,7 @@ export default function Home() {
                     </h1>
                     <p className="pg-eroe-sommario">
                         {t(
-                            'Luna Costruzioni S.r.l.s. è concessionario autorizzato Piscine Rocks Design per la Sicilia e, in quanto impresa edile, realizza la piscina in Tecnologia Rocks Design chiavi in mano: scavi, realizzazione, messa in opera e collaudo. Un solo interlocutore per tutto il cantiere.',
+                            'Luna Costruzioni S.r.l.s. è uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia e, in quanto impresa edile, realizza la piscina in Tecnologia Rocks Design chiavi in mano: scavi, realizzazione, messa in opera e collaudo. Un solo interlocutore per tutto il cantiere.',
                             'Luna Costruzioni S.r.l.s. is an authorised Piscine Rocks Design dealer in Sicily and, as a building contractor, delivers your Rocks Design Technology pool turnkey: excavation, construction, installation and commissioning. One point of contact for the whole job.',
                         )}
                     </p>
@@ -552,7 +552,7 @@ export default function Home() {
                         <h2 className="pg-titolo">{t('In Sicilia, provincia per provincia.', 'In Sicily, province by province.')}</h2>
                         <p className="pg-sicilia-intro">
                             {t(
-                                'Luna Costruzioni S.r.l.s. è concessionario autorizzato Piscine Rocks Design per la Sicilia. Lavoriamo in sette province, per ville private e per strutture ricettive; Palermo e Trapani fanno capo all’altro concessionario.',
+                                'Luna Costruzioni S.r.l.s. è uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia. Lavoriamo in sette province, per ville private e per strutture ricettive; Palermo e Trapani fanno capo all’altro concessionario.',
                                 'Luna Costruzioni S.r.l.s. is an authorised Piscine Rocks Design dealer in Sicily. We work in seven provinces, for private villas and for hotels and guest houses; Palermo and Trapani are covered by the other dealer.',
                             )}
                         </p>
@@ -604,8 +604,8 @@ export default function Home() {
                     </h2>
                     <p style={{ color: 'var(--color-neutral-300)', maxWidth: '32em', margin: '0 0 36px' }}>
                         {t(
-                            `Ci servono nome, telefono, e-mail e comune; due righe sullo spazio che hai ci aiutano. Fissiamo un sopralluogo, gratuito come il preventivo, e ti diciamo cosa si può fare, con tempi e costi del progetto chiavi in mano. ${AZIENDA.referente} ti richiama entro 24 ore lavorative.`,
-                            `We need your name, phone, email and town; a couple of lines about your space help. We will arrange a site visit, free, as is the quote, and tell you what is possible, with timing and costs for the turnkey project. ${AZIENDA.referente} will call you back within 24 working hours.`,
+                            `Ci servono nome, telefono, e-mail e comune; due righe sullo spazio che hai ci aiutano. Fissiamo un sopralluogo sul terreno, senza impegno, e ti diciamo cosa si può fare, con tempi e costi del progetto chiavi in mano. ${AZIENDA.referente} ti richiama entro 24 ore lavorative.`,
+                            `We need your name, phone, email and town; a couple of lines about your space help. We will arrange a site survey on your land, with no obligation, and tell you what is possible, with timing and costs for the turnkey project. ${AZIENDA.referente} will call you back within 24 working hours.`,
                         )}
                     </p>
                     <div className="pg-recapiti">
@@ -630,7 +630,7 @@ export default function Home() {
             {/* Il ruolo di concessionario, per esteso: la tecnologia è della casa madre. */}
             <p className="pg-nota-brevetto">
                 {t(
-                    `La Tecnologia Rocks Design è brevettata da ${ROCKS_DESIGN.nome}. ${AZIENDA.nome} ne è concessionario autorizzato per la Sicilia, non l’inventrice.`,
+                    `La Tecnologia Rocks Design è brevettata da ${ROCKS_DESIGN.nome}. ${AZIENDA.nome} ne è uno dei due concessionari autorizzati in Sicilia, non l’inventrice.`,
                     `Rocks Design Technology is patented by ${ROCKS_DESIGN.nome}. ${AZIENDA.nome} is one of its authorised dealers in Sicily, not its inventor.`,
                 )}
             </p>

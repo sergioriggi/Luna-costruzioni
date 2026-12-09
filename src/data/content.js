@@ -16,7 +16,7 @@ import { PREZZO } from './site.js'
  * Chi aggiorna il sito è pregato di mantenere questa regola.
  *
  * Il prodotto è in Tecnologia Rocks Design®: Luna Costruzioni S.r.l.s. è
- * concessionario autorizzato per la Sicilia, non l'inventore della tecnologia.
+ * uno dei due concessionari autorizzati in Sicilia, non l'inventore della tecnologia.
  */
 
 /**
@@ -274,9 +274,9 @@ export const DUBBI = [
         dubbio: '«Dopo la consegna, chi mi assiste?»',
         dubbioEn: '“Once it is handed over, who helps me?”',
         risposta:
-            'Siamo concessionario autorizzato per la Sicilia: restiamo sull’isola e il referente resta Luciano Naro, lo stesso del primo sopralluogo. Un numero, non un centralino.',
+            'Siamo uno dei due concessionari autorizzati in Sicilia: restiamo sull’isola e il referente resta Luciano Naro, lo stesso del primo sopralluogo. Un numero, non un centralino.',
         rispostaEn:
-            'We are an authorised dealer for Sicily: we stay on the island and your contact stays Luciano Naro, the same person who came for the first visit. One number, not a call centre.',
+            'We are one of the two authorised dealers in Sicily: we stay on the island and your contact stays Luciano Naro, the same person who came for the first visit. One number, not a call centre.',
     },
     {
         dubbio: '«Sarà una vasca come tante.»',
@@ -327,8 +327,8 @@ export const CREDENZIALI = [
     {
         titolo: 'Concessionario autorizzato',
         titoloEn: 'Authorised dealer',
-        testo: 'Piscine Rocks Design per la Sicilia: Tecnologia Rocks Design® brevettata.',
-        testoEn: 'Piscine Rocks Design for Sicily: patented Rocks Design Technology.',
+        testo: 'Uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia: Tecnologia Rocks Design® brevettata.',
+        testoEn: 'One of the two authorised Piscine Rocks Design dealers in Sicily: patented Rocks Design Technology.',
     },
     {
         /*

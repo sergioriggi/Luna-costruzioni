@@ -69,6 +69,24 @@ RedirectMatch 404 ^/(media-sources|src|scripts|server|public|node_modules|dist|d
     RewriteRule ^piscine-rocks-design/(palermo|trapani)(/|/index\.html)?$ /piscine-rocks-design/sicilia [R=301,L]
 </IfModule>
 
+# ─────────────────────────────────────────────────────────────────────────
+#  MARKDOWN PER GLI AGENTI. Chi chiede una pagina con `Accept: text/markdown`
+#  riceve `index.md` della stessa cartella, generato in build da
+#  `scripts/genera-markdown.mjs` a partire dall'HTML pre-renderizzato. Un
+#  browser non manda mai quel tipo, quindi alle persone non cambia nulla.
+#  Va prima della regola degli URL puliti, che termina con [L].
+#  Stessa logica in `server/sito-statico.js`.
+# ─────────────────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+    RewriteCond %{REQUEST_FILENAME}/index.md -f
+    RewriteRule ^$ index.md [L]
+    RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+    RewriteCond %{REQUEST_FILENAME}/index.md -f
+    RewriteRule ^(.*[^/])/?$ $1/index.md [L]
+</IfModule>
+
 # Serve /galleria come /galleria/index.html senza redirect,
 # così l'indirizzo resta quello dichiarato nel canonical.
 DirectorySlash Off
@@ -97,8 +115,20 @@ ErrorDocument 404 /404.html
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
     # L'HTML va sempre riconvalidato, altrimenti gli aggiornamenti non si vedono
-    <FilesMatch "\.html$">
+    <FilesMatch "\.(html|md)$">
         Header set Cache-Control "public, max-age=0, must-revalidate"
+        # Stesso indirizzo, due rappresentazioni secondo `Accept`: una cache
+        # che lo ignorasse darebbe il Markdown a un browser.
+        Header append Vary "Accept"
+    </FilesMatch>
+    # Risorse per gli agenti (RFC 8288): la scheda dell'azienda e la MCP
+    # Server Card. La versione Markdown di ogni pagina è dichiarata nel suo
+    # <head> con <link rel="alternate" type="text/markdown">.
+    # Senza virgolette interne, di proposito: il server di Hostinger le
+    # passava con la barra rovesciata (`rel=\"describedby\"`), cioè un
+    # header malformato. `rel` con un solo valore non le richiede (RFC 8288).
+    <FilesMatch "\.html$">
+        Header set Link "</llms.txt>; rel=describedby, </.well-known/mcp/server-card.json>; rel=service-desc"
     </FilesMatch>
     Header set X-Content-Type-Options "nosniff"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
@@ -114,3 +144,5 @@ AddType application/json .json
 AddType image/svg+xml .svg
 AddType font/woff2 .woff2
 AddType image/webp .webp
+AddType text/markdown .md
+AddCharset UTF-8 .md .txt

@@ -3,6 +3,7 @@ import Seo, { schemaBriciole, schemaArticolo, schemaFaq } from '../components/Se
 import Immagine, { foto } from '../components/Immagine'
 import CreditoFoto from '../components/CreditoFoto'
 import TestoRicco from '../components/TestoRicco'
+import RiquadroListaSopralluogo from '../components/RiquadroListaSopralluogo'
 import Rivela from '../components/Rivela'
 import { Sezione, Briciole, Cta } from '../components/Sezione'
 import { GUIDA, PERCORSO_GUIDA, percorsoArticolo } from '../data/guida'
@@ -27,6 +28,18 @@ function Blocco({ blocco }) {
                     ))}
                 </ul>
             )
+        case 'foto': {
+            // Una foto accanto al paragrafo di cui parla. Le verticali restano
+            // strette, perché a tutta colonna sul computer sarebbero un muro.
+            const m = foto(blocco.slug)
+            const verticale = m.height > m.width
+            return (
+                <div className={`py-2 ${verticale ? 'max-w-md' : ''}`}>
+                    <Immagine slug={blocco.slug} className="rounded-lg" sizes={verticale ? '(min-width: 640px) 28rem, 92vw' : '(min-width: 1024px) 42rem, 92vw'} />
+                    {!m.tags.includes('campione-sabbia') && <CreditoFoto />}
+                </div>
+            )
+        }
         case 'nota':
             return (
                 <p className="rounded-lg border border-testo/16 bg-superficie px-5 py-4 text-[0.95rem] leading-relaxed text-neutro-300">
@@ -54,7 +67,7 @@ export default function Articolo() {
     const domande = a.domande ?? []
     const altri = GUIDA.filter(x => x.slug !== a.slug).slice(0, 3)
     // Le foto di materiali (i campioni di sabbia) non mostrano piscine: niente credito.
-    const credito = !foto(a.foto).tags.includes('materiali')
+    const credito = !foto(a.foto).tags.includes('campione-sabbia')
 
     return (
         <>
@@ -128,6 +141,9 @@ export default function Articolo() {
                     </div>
                 )}
 
+                {/* Il lead magnet: in fondo a OGNI articolo, prima delle fonti. */}
+                <RiquadroListaSopralluogo className="mt-16 max-w-prosa" />
+
                 {(a.correlati?.length > 0 || altri.length > 0) && (
                     <nav aria-label={t('Da leggere anche', 'Read next')} className="mt-16 max-w-prosa">
                         <h2 className="font-display text-xl text-testo">{t('Da leggere anche', 'Read next')}</h2>
@@ -165,8 +181,8 @@ export default function Articolo() {
             <Cta
                 titolo={t('Il passo successivo è vedere il tuo giardino', 'The next step is seeing your garden')}
                 testo={t(
-                    'Il sopralluogo è gratuito e non ti impegna: è lì che il progetto e il prezzo diventano tuoi.',
-                    'The site visit is free and commits you to nothing: that is where the design and the price become yours.',
+                    'Sopralluogo sul terreno, senza impegno: è lì che il progetto e il prezzo diventano tuoi.',
+                    'Site survey on your land, with no obligation: that is where the design and the price become yours.',
                 )}
                 whatsapp
             />

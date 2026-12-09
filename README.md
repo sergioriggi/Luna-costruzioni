@@ -20,8 +20,8 @@ L'impianto visivo e i contenuti della home seguono il **blueprint approvato**
 >
 > In pratica: Luna Costruzioni apre ogni titolo di pagina e domina la testata; il logo
 > del concessionario sta accanto al nome, non al suo posto. Il brevetto e il marchio
-> sono di *Piscine Rocks Design*, di cui Luna Costruzioni è concessionario autorizzato
-> per la Sicilia — **non** l'inventrice — e il sito lo dichiara apertamente.
+> sono di *Piscine Rocks Design*, di cui Luna Costruzioni è uno dei due concessionari
+> autorizzati in Sicilia — **non** l'inventrice — e il sito lo dichiara apertamente.
 
 ---
 
@@ -49,7 +49,7 @@ npm run dev        # http://localhost:5173
 Per compilare e verificare il sito di produzione:
 
 ```bash
-npm run build      # bundle + pre-rendering + sitemap + llms.txt
+npm run build      # bundle + pre-rendering + sitemap + llms.txt + Markdown
 npm run verifica   # controllo conformità alle direttive Rocks Design
 npm run preview    # anteprima identica alla produzione
 ```
@@ -69,6 +69,7 @@ npm run preview    # anteprima identica alla produzione
 | `npm run assets` | `brand` + `media` + `fonts` |
 | `npm run lint` | Oxlint |
 | `npm start` | Avvia il server Node che serve `dist/` e l'endpoint contatti |
+| `npm run date:pagine` | Riscrive `scripts/date-pagine.json` (date della sitemap) dopo aver cambiato una pagina |
 | `npm run verifica:server` | Collauda il server: URL puliti, 404, intestazioni, percorsi protetti, API |
 
 ---
@@ -247,6 +248,17 @@ locali tecnici o mezzi d'opera: sono contenuti vietati dalla casa madre a tutela
   pubblica la mappa dell'entità — chi è Luna, di chi è la tecnologia, che cosa
   il sito non afferma. Solo in produzione: su indirizzo provvisorio non viene
   emesso.
+- **Agenti**: `robots.txt` dichiara i Content Signals (`search`, `ai-input`,
+  `ai-train`, tutti `yes`); la sitemap data ogni URL con l'ultimo commit che
+  ha toccato i suoi file (`sorgenti` in `scripts/rotte.mjs`), con una copia
+  delle date in `scripts/date-pagine.json` per quando Hostinger compila senza
+  storia git (dopo aver cambiato una pagina: `npm run date:pagine`, la CI lo
+  controlla); i fatti che ogni file per gli agenti deve dire stanno in
+  `src/data/agenti.js`; ogni pagina
+  indicizzabile ha la sua versione `index.md`, servita a chi chiede
+  `Accept: text/markdown`; l'HTML porta un header `Link` verso `llms.txt` e la
+  MCP Server Card (`/.well-known/mcp/server-card.json`), che descrive gli
+  strumenti WebMCP registrati dalla pagina (`src/lib/webmcp.js`).
 - **Prestazioni**: font self-hostati, CSS unico, immagini WebP responsive,
   nessuna richiesta a domini terzi al primo caricamento.
 
@@ -468,6 +480,8 @@ scripts/
   prerender.mjs            pre-rendering statico
   genera-sitemap.mjs       sitemap.xml e robots.txt
   genera-llms.mjs          llms.txt, la mappa per gli assistenti
+  genera-markdown.mjs      index.md di ogni pagina, per gli agenti
+  genera-well-known.mjs    .well-known/mcp/server-card.json
   verifica-conformita.mjs  controllo direttive Rocks Design
 src/
   components/         header, footer, moduli, galleria, SEO, immagini

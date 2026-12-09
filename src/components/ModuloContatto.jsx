@@ -5,6 +5,7 @@ import { useLingua } from '../i18n/lingua'
 import { inviaLead, INVIATO, RIPIEGO_POSTA } from '../lib/invia-lead'
 import BottoneWhatsApp from './BottoneWhatsApp'
 import BottoneTelefono from './BottoneTelefono'
+import { STRUMENTO_SOPRALLUOGO } from '../lib/webmcp'
 
 const VUOTO = {
     nome: '',
@@ -188,14 +189,17 @@ export default function ModuloContatto({
     })
 
     return (
-        <form onSubmit={invia} noValidate className="scheda">
+        <form onSubmit={invia} noValidate className="scheda"
+            toolname={STRUMENTO_SOPRALLUOGO.name}
+            tooldescription={STRUMENTO_SOPRALLUOGO.description}
+        >
             <h2 className={compatto ? 'font-display text-xl' : 'font-display text-2xl sm:text-[1.75rem]'}>
                 {titolo ?? t('Chiedi un preventivo', 'Ask for a quote')}
             </h2>
             <p className="mt-2 text-sm text-neutro-500">
                 {t(
-                    `Sopralluogo e preventivo sono gratuiti e senza impegno, nelle sette province in cui lavoriamo.`,
-                    'The site visit and the quote are free and carry no obligation, in the seven provinces we serve.',
+                    'Sopralluogo sul terreno, senza impegno, nelle sette province in cui lavoriamo.',
+                    'Site survey on your land, with no obligation, in the seven provinces we serve.',
                 )}
             </p>
 
