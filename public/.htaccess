@@ -132,6 +132,9 @@ ErrorDocument 404 /404.html
     </FilesMatch>
     Header set X-Content-Type-Options "nosniff"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # HSTS: il browser usa sempre https per un anno. Senza includeSubDomains,
+    # di proposito: un sottodominio senza certificato diventerebbe irraggiungibile.
+    Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # Tipi MIME dichiarati esplicitamente: alcuni hosting condivisi servono i
