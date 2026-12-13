@@ -136,8 +136,8 @@ export default function Azienda() {
                         <h2 className="titolo-sezione">{t('Sette province', 'Seven provinces')}</h2>
                         <p className="testo-lungo mt-5">
                             {t(
-                                'Raggiungiamo sette province — Palermo e Trapani fanno capo all’altro concessionario Piscine Rocks Design — per il cantiere e per l’assistenza negli anni successivi. Se il tuo terreno è fuori mano te lo diciamo prima di partire, insieme a che cosa comporta sui tempi.',
-                                'We cover seven provinces — Palermo and Trapani are handled by the other Piscine Rocks Design dealer — for the build and for aftercare in the years that follow. If your land is out of the way, we tell you before we start, along with what that means for the schedule.',
+                                'Lavoriamo in sette province, per il cantiere e per l’assistenza negli anni successivi. Se il tuo terreno è fuori mano te lo diciamo prima di partire, insieme a che cosa comporta sui tempi.',
+                                'We cover seven provinces, for the build and for aftercare in the years that follow. If your land is out of the way, we tell you before we start, along with what that means for the schedule.',
                             )}
                         </p>
                         <ul className="mt-7 flex flex-wrap gap-2">

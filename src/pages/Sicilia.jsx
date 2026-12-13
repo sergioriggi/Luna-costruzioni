@@ -9,7 +9,7 @@ import { AZIENDA, PROVINCE, ROCKS_DESIGN, PREZZO } from '../data/site'
 import { useLingua } from '../i18n/lingua'
 
 /*
- * Una pagina sola per tutta l'isola.
+ * Una pagina sola per le province servite.
  *
  * Prima erano nove pagine, una per provincia, uguali al 95%: cambiavano il
  * nome della città, una riga d'apertura e i nomi nelle FAQ. Piscine Rocks
@@ -35,9 +35,9 @@ const FAQ = [
         domanda: 'In quali province lavorate?',
         domandaEn: 'Which provinces do you work in?',
         risposta:
-            'In sette: Agrigento, Caltanissetta, Catania, Enna, Messina, Ragusa e Siracusa. Palermo e Trapani fanno capo all’altro concessionario Piscine Rocks Design per la Sicilia. Scavo e posa li fanno le squadre dell’impresa, che si spostano con i nostri mezzi: un cantiere lontano allunga solo i trasporti di massi e macchine.',
+            'In sette: Agrigento, Caltanissetta, Catania, Enna, Messina, Ragusa e Siracusa. Scavo e posa li fanno le squadre dell’impresa, che si spostano con i nostri mezzi: un cantiere lontano allunga solo i trasporti di massi e macchine.',
         rispostaEn:
-            'Seven: Agrigento, Caltanissetta, Catania, Enna, Messina, Ragusa and Siracusa. Palermo and Trapani are covered by the other Piscine Rocks Design dealer for Sicily. Digging and laying are done by our own crews, who travel with our own machines. A distant site only means longer haulage for the boulders and the plant.',
+            'Seven: Agrigento, Caltanissetta, Catania, Enna, Messina, Ragusa and Siracusa. Digging and laying are done by our own crews, who travel with our own machines. A distant site only means longer haulage for the boulders and the plant.',
     },
     {
         domanda: 'La pratica edilizia la seguite voi?',
@@ -115,7 +115,7 @@ export default function Sicilia() {
 
             <Sezione sfondo="bg-superficie">
                 <IntestazioneSezione
-                    occhiello={t('Vale in tutta l’isola', 'Island-wide')}
+                    occhiello={t('Vale in ogni provincia', 'In every province')}
                     titolo={t('Le cose che non cambiano da una provincia all’altra', 'What stays the same from one province to the next')}
                 />
                 <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -208,7 +208,7 @@ export default function Sicilia() {
             <Sezione sfondo="bg-superficie">
                 <IntestazioneSezione
                     occhiello={t('Domande', 'Questions')}
-                    titolo={t('Tre domande che arrivano da tutta l’isola', 'Three questions we hear from across the island')}
+                    titolo={t('Due domande che ci fanno in ogni provincia', 'Two questions we hear in every province')}
                 />
                 <div className="mx-auto mt-10 max-w-3xl divide-y divide-testo/16 border-y border-testo/16">
                     {FAQ.map(v => (

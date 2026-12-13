@@ -552,8 +552,8 @@ export default function Home() {
                         <h2 className="pg-titolo">{t('In Sicilia, provincia per provincia.', 'In Sicily, province by province.')}</h2>
                         <p className="pg-sicilia-intro">
                             {t(
-                                'Luna Costruzioni S.r.l.s. è uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia. Lavoriamo in sette province, per ville private e per strutture ricettive; Palermo e Trapani fanno capo all’altro concessionario.',
-                                'Luna Costruzioni S.r.l.s. is an authorised Piscine Rocks Design dealer in Sicily. We work in seven provinces, for private villas and for hotels and guest houses; Palermo and Trapani are covered by the other dealer.',
+                                'Luna Costruzioni S.r.l.s. è uno dei due concessionari autorizzati Piscine Rocks Design in Sicilia. Lavoriamo in sette province, per ville private e per strutture ricettive.',
+                                'Luna Costruzioni S.r.l.s. is an authorised Piscine Rocks Design dealer in Sicily. We work in seven provinces, for private villas and for hotels and guest houses.',
                             )}
                         </p>
                     </div>

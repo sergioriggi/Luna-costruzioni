@@ -329,7 +329,10 @@ try {
         for (const voce of await fs.readdir(dir, { withFileTypes: true })) {
             const pieno = path.join(dir, voce.name)
             if (voce.isDirectory()) await cammina(pieno)
-            else if (/\.(html|js|txt|md|xml|json|webmanifest)$/.test(voce.name) || voce.name === '.htaccess') {
+            // .htaccess resta fuori: contiene di proposito i 301 dai vecchi
+            // indirizzi /piscine-rocks-design/palermo e /trapani alla pagina
+            // Sicilia, che non sono testo per chi visita il sito.
+            else if (/\.(html|js|txt|md|xml|json|webmanifest)$/.test(voce.name)) {
                 const testo = await fs.readFile(pieno, 'utf8')
                 const m = testo.match(escluse)
                 if (m) errori.push(`${path.relative(DIST, pieno)}: compare «${m[0]}», provincia non servita.`)
