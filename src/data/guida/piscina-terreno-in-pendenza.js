@@ -42,8 +42,8 @@ export default {
     corpo: [
         {
             tipo: 'p',
-            it: 'Nelle colline siciliane il giardino piatto è quasi un’eccezione. Una casa di campagna nell’entroterra di Caltanissetta o sopra Castellammare del Golfo ha spesso il terreno che scende verso valle, a volte a terrazze tenute da muri a secco. La piscina si può fare anche lì. Prima però conviene capire quanto scende il terreno, che cosa lo tiene su e da dove passeranno i mezzi.',
-            en: 'In the Sicilian hills a flat garden is almost the exception. A country house inland from Caltanissetta or above Castellammare del Golfo often has ground that falls away down the valley, sometimes in terraces held up by dry-stone walls. A pool can go there too. First, though, it pays to work out how far the ground drops, what is holding it up and how the machines will get in.',
+            it: 'Nelle colline siciliane il giardino piatto è quasi un’eccezione. Una casa di campagna nell’entroterra di Caltanissetta o sulle colline sopra Taormina ha spesso il terreno che scende verso valle, a volte a terrazze tenute da muri a secco. La piscina si può fare anche lì. Prima però conviene capire quanto scende il terreno, che cosa lo tiene su e da dove passeranno i mezzi.',
+            en: 'In the Sicilian hills a flat garden is almost the exception. A country house inland from Caltanissetta or in the hills above Taormina often has ground that falls away down the valley, sometimes in terraces held up by dry-stone walls. A pool can go there too. First, though, it pays to work out how far the ground drops, what is holding it up and how the machines will get in.',
         },
         {
             tipo: 'p',

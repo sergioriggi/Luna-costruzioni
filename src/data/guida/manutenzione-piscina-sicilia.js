@@ -8,7 +8,6 @@
 
 import { PREZZO } from '../site.js'
 
-const TRAPANI_ORD_37_2024 = 'https://comune.trapani.it/wp-content/uploads/2024/05/su-det-ords-t-37-2024.pdf'
 const SINAGRA_ORD_11_2024 = 'https://sinagra-api.municipiumapp.it/s3/6907/allegati/news/2024/2024-06-03-n-11-ordinanza-sindacale.pdf'
 
 export default {
@@ -113,13 +112,13 @@ export default {
         { tipo: 'h2', it: 'L’acqua: che cosa sapere prima di riempire', en: 'Water: what to know before you fill' },
         {
             tipo: 'p',
-            it: `In Sicilia l’acqua è un tema concreto. Nel 2024, con la crisi idrica, alcuni Comuni hanno limitato l’uso dell’acqua potabile per le piscine private. A Trapani l’[ordinanza n. 37 dell’8 maggio 2024](${TRAPANI_ORD_37_2024}) ha vietato di usare acqua potabile per alimentare fontane ornamentali, vasche e piscine private non dotate di dispositivi per il riciclo, fino alla fine dell’emergenza idrica. Le stesse attività restavano consentite solo con un pozzo privato. A Sinagra l’[ordinanza n. 11 del 3 giugno 2024](${SINAGRA_ORD_11_2024}) ha vietato di prelevare acqua potabile per fontane ornamentali, vasche e piscine fino al 31 ottobre 2024, o comunque fino alla fine dello stato di crisi.`,
-            en: `In Sicily water is a practical matter. In 2024, during the water crisis, some municipalities restricted the use of mains drinking water for private pools. In Trapani, [Order no. 37 of 8 May 2024](${TRAPANI_ORD_37_2024}) banned the use of drinking water to supply ornamental fountains, tanks and private pools not fitted with recycling devices, until the water emergency ended. Those same activities remained allowed only with a private well. In Sinagra, [Order no. 11 of 3 June 2024](${SINAGRA_ORD_11_2024}) banned drawing drinking water for ornamental fountains, tanks and pools until 31 October 2024, or in any case until the end of the state of crisis.`,
+            it: `In Sicilia l’acqua è un tema concreto. Nel 2024, con la crisi idrica, alcuni Comuni hanno limitato l’uso dell’acqua potabile per le piscine private. A Sinagra l’[ordinanza n. 11 del 3 giugno 2024](${SINAGRA_ORD_11_2024}) ha vietato di prelevare acqua potabile per fontane ornamentali, vasche e piscine fino al 31 ottobre 2024, o comunque fino alla fine dello stato di crisi.`,
+            en: `In Sicily water is a practical matter. In 2024, during the water crisis, some municipalities restricted the use of mains drinking water for private pools. In Sinagra, [Order no. 11 of 3 June 2024](${SINAGRA_ORD_11_2024}) banned drawing drinking water for ornamental fountains, tanks and pools until 31 October 2024, or in any case until the end of the state of crisis.`,
         },
         {
             tipo: 'p',
-            it: 'Per chi sta progettando una piscina, la conseguenza è semplice: prima di riempirla, chiedi al tuo Comune e al gestore del servizio idrico se ci sono limiti in vigore. L’acqua del primo riempimento la paghi una volta, quella di rabbocco ogni estate. L’ordinanza di Trapani, per esempio, permetteva di conservare l’acqua già presente nella vasca, se trattata nel modo giusto: un’acqua tenuta in buono stato è acqua che non devi cambiare.',
-            en: 'For anyone planning a pool, the consequence is simple: before you fill it, ask your municipality and your water supplier whether any restrictions are in force. You pay for the first fill once; you pay for top-up water every summer. The Trapani order, for example, allowed the water already in the pool to be kept, provided it was properly treated: water kept in good condition is water you do not have to replace.',
+            it: 'Per chi sta progettando una piscina, la conseguenza è semplice: prima di riempirla, chiedi al tuo Comune e al gestore del servizio idrico se ci sono limiti in vigore. L’acqua del primo riempimento la paghi una volta, quella di rabbocco ogni estate. Un’acqua tenuta in buono stato è acqua che non devi cambiare.',
+            en: 'For anyone planning a pool, the consequence is simple: before you fill it, ask your municipality and your water supplier whether any restrictions are in force. You pay for the first fill once; you pay for top-up water every summer. Water kept in good condition is water you do not have to replace.',
         },
         { tipo: 'h2', it: 'Se la piscina è di una struttura ricettiva', en: 'If the pool belongs to a hospitality business' },
         {
@@ -161,9 +160,9 @@ export default {
             domanda: 'Posso riempire la piscina con l’acqua dell’acquedotto?',
             domandaEn: 'Can I fill the pool from the mains water supply?',
             risposta:
-                'Dipende dalle regole in vigore nel tuo Comune. Nel 2024, con la crisi idrica, Trapani e Sinagra hanno limitato con ordinanza l’uso dell’acqua potabile per le piscine. Prima di riempire, chiedi al Comune e al gestore del servizio idrico se ci sono limiti.',
+                'Dipende dalle regole in vigore nel tuo Comune. Nel 2024, con la crisi idrica, alcuni Comuni, come Sinagra, hanno limitato con ordinanza l’uso dell’acqua potabile per le piscine. Prima di riempire, chiedi al Comune e al gestore del servizio idrico se ci sono limiti.',
             rispostaEn:
-                'It depends on the rules in force in your municipality. In 2024, during the water crisis, Trapani and Sinagra restricted by order the use of drinking water for pools. Before you fill, ask your municipality and your water supplier whether any restrictions apply.',
+                'It depends on the rules in force in your municipality. In 2024, during the water crisis, some municipalities, such as Sinagra, restricted by order the use of drinking water for pools. Before you fill, ask your municipality and your water supplier whether any restrictions apply.',
         },
     ],
 
@@ -174,7 +173,6 @@ export default {
     ],
 
     fonti: [
-        { titolo: 'Comune di Trapani, ordinanza sindacale n. 37 dell’8 maggio 2024 – emergenza idrica', url: TRAPANI_ORD_37_2024 },
         { titolo: 'Comune di Sinagra, ordinanza sindacale n. 11 del 3 giugno 2024 – crisi idrica', url: SINAGRA_ORD_11_2024 },
     ],
 }

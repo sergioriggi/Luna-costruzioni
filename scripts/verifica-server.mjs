@@ -183,7 +183,7 @@ const posta = (corpo) =>
 
 const VALIDO = {
     nome: 'Mario Rossi', email: 'mario@example.it', telefono: '3330000000',
-    comune: 'Palermo', consenso: true, messaggio: 'Buongiorno.',
+    comune: 'Catania', consenso: true, messaggio: 'Buongiorno.',
 }
 
 {

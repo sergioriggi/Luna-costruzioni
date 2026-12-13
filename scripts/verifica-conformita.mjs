@@ -316,6 +316,34 @@ try {
     errori.push('.htaccess assente in dist/.')
 }
 
+// 10-bis. Palermo e Trapani non sono province servite (decisione di Sergio,
+// ribadita il 9 dicembre 2026): non devono comparire in nessun file
+// pubblicato — pagine, JS, llms.txt, Markdown, sitemap. Erano rimaste per
+// mesi dopo la decisione; questo controllo impedisce che tornino.
+{
+    const escluse = /palermo|trapani/i
+    // Stessa regola in CLAUDE.md: mai «tutta la Sicilia», «tutta l'isola»,
+    // «nove province» (Luna non copre tutta l'isola).
+    const frasi = /tutta (?:la )?sicilia|tutta l['’]isola|nove province|nine provinces/i
+    async function cammina(dir) {
+        for (const voce of await fs.readdir(dir, { withFileTypes: true })) {
+            const pieno = path.join(dir, voce.name)
+            if (voce.isDirectory()) await cammina(pieno)
+            // .htaccess resta fuori: contiene di proposito i 301 dai vecchi
+            // indirizzi /piscine-rocks-design/palermo e /trapani alla pagina
+            // Sicilia, che non sono testo per chi visita il sito.
+            else if (/\.(html|js|txt|md|xml|json|webmanifest)$/.test(voce.name)) {
+                const testo = await fs.readFile(pieno, 'utf8')
+                const m = testo.match(escluse)
+                if (m) errori.push(`${path.relative(DIST, pieno)}: compare «${m[0]}», provincia non servita.`)
+                const f = testo.match(frasi)
+                if (f) errori.push(`${path.relative(DIST, pieno)}: compare «${f[0]}», ma Luna lavora in sette province, non in tutta l'isola.`)
+            }
+        }
+    }
+    await cammina(DIST)
+}
+
 // 11. Le precariche della foto d'apertura devono combaciare con la foto.
 // Se un domani cambia lo srcset in Foto.jsx e non in prerender.mjs, il
 // browser scaricherebbe la precarica E poi l'immagine vera: il doppio dei

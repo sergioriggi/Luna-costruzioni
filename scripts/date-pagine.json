@@ -1,15 +1,15 @@
 {
   "/": {
-    "data": "2026-12-09",
-    "impronta": "21e2de0d3cc63218"
+    "data": "2026-12-13",
+    "impronta": "af2e565e3cab2bda"
   },
   "/piscine-rocks-design": {
     "data": "2026-12-06",
     "impronta": "4ac11b3c28e79b62"
   },
   "/azienda": {
-    "data": "2026-10-26",
-    "impronta": "d3ee745edd8c6aeb"
+    "data": "2026-12-13",
+    "impronta": "298eda707bbb6102"
   },
   "/modelli": {
     "data": "2026-12-06",
@@ -64,8 +64,8 @@
     "impronta": "fe844929c57a11c1"
   },
   "/piscine-rocks-design/sicilia": {
-    "data": "2026-12-09",
-    "impronta": "f33f2aba6815f6ed"
+    "data": "2026-12-13",
+    "impronta": "51539a9c9eb90e28"
   },
   "/guida": {
     "data": "2026-12-01",
@@ -76,19 +76,19 @@
     "impronta": "e93fe247d542f3a5"
   },
   "/guida/piscina-terreno-in-pendenza": {
-    "data": "2026-12-01",
-    "impronta": "81dbb8bfcde411de"
+    "data": "2026-12-09",
+    "impronta": "bd1d103f6e711d1a"
   },
   "/guida/distanza-piscina-dal-confine": {
     "data": "2026-11-10",
     "impronta": "0b41258897f2b1ec"
   },
   "/guida/manutenzione-piscina-sicilia": {
-    "data": "2026-11-10",
-    "impronta": "3d5b9212f6191336"
+    "data": "2026-12-09",
+    "impronta": "fc1e8945a52d0603"
   },
   "/guida/piscina-interrata-permessi-sicilia": {
-    "data": "2026-12-06",
-    "impronta": "dd7fac418a3f2fa8"
+    "data": "2026-12-09",
+    "impronta": "c0c9b8571b7a3cc3"
   }
 }
