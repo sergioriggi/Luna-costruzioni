@@ -3,8 +3,8 @@
  * con una macchina.
  *
  * A che serve. Un assistente che chiede la pagina con `Accept: text/markdown`
- * riceve questo file al posto dell'HTML (le regole stanno in `public/.htaccess`
- * e in `server/sito-statico.js`); chi legge l'HTML lo trova dichiarato con
+ * riceve questo file al posto dell'HTML (le regole stanno in `public/.htaccess`);
+ * chi legge l'HTML lo trova dichiarato con
  * `<link rel="alternate" type="text/markdown">`. Stesso testo, una frazione
  * dei token: niente classi, niente SVG, niente JavaScript.
  *
