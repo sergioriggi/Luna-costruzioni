@@ -142,7 +142,7 @@ const guida = p => p === PERCORSO_GUIDA || p.startsWith(`${PERCORSO_GUIDA}/`)
 
 const testo = `# ${AZIENDA.nome}
 
-> ${FATTI.cosaFa} Sede a ${AZIENDA.sede.comune} (${AZIENDA.sede.siglaProvincia}); opera in ${AZIENDA.zona}, nelle province di ${PROVINCE.map(p => p.nome).join(', ')}.
+> ${FATTI.cosaFa} Sede a ${AZIENDA.sede.comune} (${AZIENDA.sede.siglaProvincia}); opera in sette province della ${AZIENDA.zona}.
 
 ## In breve
 
@@ -196,7 +196,7 @@ ${PROVINCE.map(p => `  - [Provincia di ${p.nome}](${indirizzo(SICILIA)}#${p.slug
 
 ## Come si viene contattati
 
-Sopralluogo sul terreno, senza impegno, nelle province servite. Tre strade, equivalenti: il modulo su ${indirizzo('/contatti')}, il telefono ${AZIENDA.telefono}, WhatsApp allo stesso numero.
+Sopralluogo sul terreno, senza impegno, nelle sette province servite. Tre strade, equivalenti: il modulo su ${indirizzo('/contatti')}, il telefono ${AZIENDA.telefono}, WhatsApp allo stesso numero.
 
 ---
 Questo file è generato dal sito a ogni pubblicazione. La fonte è ${SITE_URL}:

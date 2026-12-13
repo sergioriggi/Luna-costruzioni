@@ -228,6 +228,10 @@ export const SOCIAL = [
  * sezione per provincia, con ancora `#slug`), il menù del modulo, lo schema
  * areaServed, WhatsApp e llms.txt.
  *
+ * Sono sette. Palermo e Trapani fanno capo all'altro concessionario Piscine
+ * Rocks Design per la Sicilia (accordo tra i due concessionari, Luciano,
+ * 26/10/2026): non vanno mai rimesse qui né altrove nel sito.
+ *
  * `intro` è l'unico testo davvero locale: deve dire una cosa che vale per
  * quella provincia e non per le altre. Mai frasi che facciano pensare a
  * piscine già costruite lì (e nemmeno frasi che dicano che non ce ne sono).

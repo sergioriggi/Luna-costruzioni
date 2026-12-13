@@ -64,6 +64,9 @@ RedirectMatch 404 ^/(media-sources|src|scripts|server|public|node_modules|dist|d
     # La vecchia pagina /showroom non c'è più (decisione del 30/09/2026).
     RewriteRule ^showroom(/|/index\.html)?$ /galleria [R=301,L]
     RewriteRule ^piscine-rocks-design/(catania|messina|siracusa|ragusa|agrigento|caltanissetta|enna)(/|/index\.html)?$ /piscine-rocks-design/sicilia#$1 [R=301,NE,L]
+    # Palermo e Trapani non sono più province servite (26/10/2026): i vecchi
+    # indirizzi vanno alla pagina Sicilia senza ancora.
+    RewriteRule ^piscine-rocks-design/(palermo|trapani)(/|/index\.html)?$ /piscine-rocks-design/sicilia [R=301,L]
 </IfModule>
 
 # ─────────────────────────────────────────────────────────────────────────
@@ -129,6 +132,9 @@ ErrorDocument 404 /404.html
     </FilesMatch>
     Header set X-Content-Type-Options "nosniff"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # HSTS: il browser usa sempre https per un anno. Senza includeSubDomains,
+    # di proposito: un sottodominio senza certificato diventerebbe irraggiungibile.
+    Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # Tipi MIME dichiarati esplicitamente: alcuni hosting condivisi servono i
