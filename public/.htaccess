@@ -45,10 +45,17 @@ RedirectMatch 404 ^/(media-sources|src|scripts|server|public|node_modules|dist|d
 #  Sta prima dei reindirizzamenti di contenuto qui sotto perché un vecchio
 #  indirizzo chiesto sull'host sbagliato non deve atterrare su una pagina
 #  nuova dell'host sbagliato.
+#
+#  Si reindirizza solo `lunacostruzioni.it` senza www, non «ogni host che non
+#  è www» (14 dicembre 2026). Con la regola larga anche gli indirizzi di
+#  anteprima delle PR (`*.hostingersite.com`) finivano sul sito pubblicato, e
+#  l'anteprima non si poteva mai vedere. Quegli indirizzi Hostinger li serve
+#  già con `X-Robots-Tag: noindex, nofollow` e il canonical punta a www:
+#  Google non li indicizza come doppioni.
 # ─────────────────────────────────────────────────────────────────────────
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteCond %{HTTP_HOST} !^www\.lunacostruzioni\.it$ [NC]
+    RewriteCond %{HTTP_HOST} ^lunacostruzioni\.it$ [NC]
     RewriteRule ^ https://www.lunacostruzioni.it%{REQUEST_URI} [R=301,L]
 </IfModule>
 
