@@ -80,8 +80,8 @@ export default function Sicilia() {
                         <p className="testo-lungo mt-6">
                             <strong className="font-semibold text-testo">{AZIENDA.nome}</strong>{' '}
                             {t(
-                                `è ${AZIENDA.ruolo}. Siamo un’impresa edile: scavo, movimento terra e posa dei massi li facciamo con mezzi e squadre nostre, da Agrigento a Messina.`,
-                                `is ${AZIENDA.ruoloEn}. We are a building contractor: digging, earthworks and laying the boulders are done with our own machines and crews, from Agrigento to Messina.`,
+                                `è ${AZIENDA.ruolo}. Siamo un’impresa edile: scavo e movimento terra li facciamo con mezzi e squadre nostre, da Agrigento a Messina.`,
+                                `is ${AZIENDA.ruoloEn}. We are a building contractor: digging and earthworks are done with our own machines and crews, from Agrigento to Messina.`,
                             )}
                         </p>
                         <p className="testo-lungo mt-4">
@@ -97,7 +97,7 @@ export default function Sicilia() {
                     </Rivela>
                     <Rivela delay={120}>
                         <Immagine
-                            slug="villa-con-spiaggia-in-ghiaia"
+                            slug="verde-tropicale-sull-acqua"
                             ratio="4 / 3"
                             className="rounded-lg"
                             sizes="(min-width: 1024px) 46vw, 92vw"
@@ -105,8 +105,8 @@ export default function Sicilia() {
                         />
                         <p data-didascalia="" className="mt-3 text-sm text-neutro-500">
                             {t(
-                                'Una Piscina Rocks Design: ghiaia e massi al posto del bordo, acqua bassa dove si entra. Materiali che in un giardino siciliano non stonano.',
-                                'A Piscine Rocks Design pool: gravel and boulders instead of a coping, shallow water where you walk in. Materials that sit comfortably in a Sicilian garden.',
+                                'Una Piscina Rocks Design di sera, tra palme e banani: un giardino che in Sicilia trova il suo clima.',
+                                'A Piscine Rocks Design pool in the evening, among palms and banana plants: a garden that finds its climate in Sicily.',
                             )}
                         </p>
                     </Rivela>

@@ -33,7 +33,7 @@ export default {
             'Distanza della piscina dal confine: cosa dice il codice civile e cosa può chiedere in più il regolamento del tuo Comune.',
     },
 
-    foto: 'solarium-in-legno',
+    foto: 'masso-luminoso-nell-acqua',
 
     corpo: [
         {
