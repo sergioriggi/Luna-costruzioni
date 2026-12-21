@@ -18,6 +18,10 @@ const VOCI = [
     { to: '/quanto-costa', label: 'Quanto costa', labelEn: 'Costs' },
     { to: '/hotel-e-resort', label: 'Hotel e resort', labelEn: 'Hotels' },
     { to: '/piscine-rocks-design/sicilia', label: 'Sicilia', labelEn: 'Sicily' },
+    // La guida solo quando ha almeno un articolo: stessa regola del piè di pagina.
+    ...(typeof __GUIDA_ATTIVA__ !== 'undefined' && __GUIDA_ATTIVA__
+        ? [{ to: '/guida', label: 'Guida', labelEn: 'Guide' }]
+        : []),
 ]
 
 /** Solo nel pannello: completano la mappa senza affollare la testata. */
