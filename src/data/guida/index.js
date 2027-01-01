@@ -26,8 +26,9 @@ import piscinaPermessi from './piscina-interrata-permessi-sicilia.js'
 import manutenzionePiscina from './manutenzione-piscina-sicilia.js'
 import distanzaConfine from './distanza-piscina-dal-confine.js'
 import terrenoInPendenza from './piscina-terreno-in-pendenza.js'
+import localeTecnico from './locale-tecnico-piscina.js'
 
-const ARTICOLI = [piscinaPermessi, manutenzionePiscina, distanzaConfine, terrenoInPendenza]
+const ARTICOLI = [piscinaPermessi, manutenzionePiscina, distanzaConfine, terrenoInPendenza, localeTecnico]
 
 /** Dal più recente. A parità di data, l'ordine di `ARTICOLI`. */
 export const GUIDA = ARTICOLI.map((a, i) => [a, i])
