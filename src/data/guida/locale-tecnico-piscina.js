@@ -25,7 +25,7 @@ const CC_873 =
 
 export default {
     slug: 'locale-tecnico-piscina',
-    pubblicato: '2026-12-15',
+    pubblicato: '2027-01-01',
 
     titolo: 'Il locale tecnico della piscina: dove metterlo e che cosa chiedere al tecnico',
     titoloEn: 'The pool plant room: where to put it and what to ask your surveyor',
@@ -48,16 +48,11 @@ export default {
             it: 'Quando si disegna una piscina in giardino, gli occhi vanno tutti sulla vasca. Accanto però serve un locale tecnico, il vano dove stanno gli impianti della piscina. Anche lui ha bisogno di un posto, di un ingresso comodo e di una riga nella pratica edilizia. In un giardino di villetta a Sciacca i metri quadrati sono contati, e il locale messo nel punto sbagliato si fa notare per anni.',
             en: 'When a pool is drawn into a garden, all eyes go to the pool itself. Next to it, though, you need a plant room, the space that houses the pool’s equipment. It too needs a place, an easy way in and a line in the planning application. In the garden of a detached house in Sciacca every square metre counts, and a plant room in the wrong spot makes itself noticed for years.',
         },
-        {
-            tipo: 'p',
-            it: 'Il contenuto del locale per una Piscina Rocks Design esce dal progetto. Questo articolo parla del contenitore: dove sta, come ci si entra e che cosa ne pensa l’ufficio tecnico del Comune.',
-            en: 'What goes into the room for a Piscine Rocks Design pool comes out of the design. This article is about the room itself: where it sits, how you get in and what the municipality’s planning office makes of it.',
-        },
         { tipo: 'h2', it: 'Il posto giusto in giardino', en: 'The right spot in the garden' },
         {
             tipo: 'p',
-            it: 'Il locale sta a pochi metri dalla vasca; quanti esattamente lo decide il progetto. Intanto, girando per il giardino, puoi già scartare i punti che non vanno. Guarda soprattutto queste cose:',
-            en: 'The room sits a few metres from the pool; exactly how many is decided by the design. Meanwhile, walking round the garden, you can already rule out the spots that will not work. These are the main things to look at:',
+            it: 'Il locale sta a pochi metri dalla vasca; quanti esattamente, e che cosa ci va dentro per una Piscina Rocks Design, lo decide il progetto. Intanto, girando per il giardino, puoi già scartare i punti che non vanno. Guarda soprattutto queste cose:',
+            en: 'The room sits a few metres from the pool; exactly how many, and what goes into it for a Piscine Rocks Design pool, is decided by the design. Meanwhile, walking round the garden, you can already rule out the spots that will not work. These are the main things to look at:',
         },
         {
             tipo: 'elenco',
